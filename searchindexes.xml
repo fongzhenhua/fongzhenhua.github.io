@@ -2919,9 +2919,7 @@ Ventoy使用说明官方版： Ventoy使用说明 2023年12月03日星期日多�
 使用内链 这个方式，正是许多网络文档解释不清楚的地方。在使用hexo g 命令构建网页时，它会将source中的PDF文件夹复制到public文件夹中，在填写PDF路径进应当是认为public主根目录，实际上我们发布的网站就是public中的所有文件。因此，我发布的manjaro.pdf 放置于source/PDF/ 中，则文章中应当如下引用
 1 {% pdf /PDF/manjaro.pdf %} 注意：在最初的引用时，我填写了具体的链接地址，当时是理解上存在问题。填写具体地址，虽然可以正常显示，但是在部署到不同的网站时由于域名不同，则新的部署将不能正常显示PDF文件。而source/PDF/ 这个路径直接认为source为根目录，在使用hexo g生成博客时，会自动将此地址转换到加上域名的引用。所以这是一个最佳方案。由于网络上的文章./PDF/manjaro.pdf的写法是不对的，这也是之前一直没有成功的原因，2021年7月13日，对本文进行了修正,写成如上格式才是对的。 嵌入manjaro.pdf文件展示 {% pdf /PDF/manjaro.pdf %}
   </content></entry><entry><title>使用Hexo优雅的写作</title><url>/2021/05/30/%E4%BD%BF%E7%94%A8hexo%E4%BC%98%E9%9B%85%E7%9A%84%E5%86%99%E4%BD%9C/</url><categories><category>Hexo</category></categories><tags/><content type="html"><![CDATA[  简介 随着对Hexo的理解逐步深入，我逐步掌握了使用Hexo写作的一些技巧。本文就是介绍在写作过程中可能用到的方便工具，可以使文章更加清晰易懂。
-2023年04月22日星期六多云北京市北京师范大学 关于Markdown语法可以参考文章： Markdown官方教程 文本居中引用 源码 1 思索，继续不断的思索，以待天曙，渐近及见光明。
-——牛顿
-其中 cq 是 centerquote 的缩写，在源码中使用全称也是可以的。
+2023年04月22日星期六多云北京市北京师范大学 关于Markdown语法可以参考文章： Markdown官方教程 文本居中引用 源码 1 2 3 4 5 {% quote %} 思索，继续不断的思索，以待天曙，渐近及见光明。 ——**牛顿** {% endquote %} 其中 cq 是 centerquote 的缩写，在源码中使用全称也是可以的。
 效果展示 思索，继续不断的思索，以待天曙，渐近及见光明。
 ——牛顿
 使用上标和下标 Markdown 可以和 HTML 的语法兼容，可以通过HTML的上标和下标标签来实现效果：
@@ -2930,7 +2928,7 @@ Ventoy使用说明官方版： Ventoy使用说明 2023年12月03日星期日多�
 字体颜色 比如说我们要设置字体颜色为红色，代码为
 1 &amp;lt;label style=&amp;#34;color:red&amp;#34;&amp;gt;红色&amp;lt;/label&amp;gt; 强调文字 对于强调的部分，我们有两种方法,代码展示如下
 1 &amp;lt;code&amp;gt;测试&amp;lt;/code&amp;gt; 对于行文中的强调，我们也可以用反引号标，得到相同的效果,这种方式更加方便。
-Code标签 2022-10-26 配置好了代码高亮功能。实现这一配置参考了官方说明档 Misc Theme Settings 和 Syntax Highlighting 站点配置 1 2 3 4 5 6 7 8 9 10 11 12 highlight: enable: true line_number: true auto_detect: false tab_replace: &amp;#39;&amp;#39; wrap: true hljs: false prismjs: enable: false preprocess: true line_number: true tab_replace: …  ]]></content></entry><entry><title>Hexo添加宠物</title><url>/2021/05/30/hexo%E6%B7%BB%E5%8A%A0%E5%AE%A0%E7%89%A9/</url><categories><category>Hexo</category></categories><tags/><content type="html">  简介 在解决写作问题的过程中，发现好多网友的网页上有一只漂亮的小猫在角落里，甚是可爱，于是先写一篇文章，为我的博客也添加一只宠物。
+Code标签 2022-10-26 配置好了代码高亮功能。实现这一配置参考了官方说明档 Misc Theme Settings 和 Syntax Highlighting 站点配置 1 2 3 4 5 6 7 8 9 10 11 12 highlight: enable: true line_number: true auto_detect: false tab_replace: &amp;#39;&amp;#39; wrap: true hljs: false prismjs: enable: false …  ]]></content></entry><entry><title>Hexo添加宠物</title><url>/2021/05/30/hexo%E6%B7%BB%E5%8A%A0%E5%AE%A0%E7%89%A9/</url><categories><category>Hexo</category></categories><tags/><content type="html">  简介 在解决写作问题的过程中，发现好多网友的网页上有一只漂亮的小猫在角落里，甚是可爱，于是先写一篇文章，为我的博客也添加一只宠物。
 安装宠物插件 1 $cnpm i hexo-helper-live2d --save 下载完插件后，使用hexo s 启动服务器发现右下角已经有了默认的 live2d 模型了。同时我们也可以安装自定义的宠物，可以参考 live2d官网 。由于我的博客以白色为主色调，所以我选择了一只黑猫作为宠物，在博客右下角守护我的博客。目前支持的宠物列表，如下
 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 live2d-widget-model-chitose live2d-widget-model-epsilon2_1 live2d-widget-model-gf live2d-widget-model-haru/01 (use npm install --save live2d-widget-model-haru) live2d-widget-model-haru/02 (use npm install --save live2d-widget-model-haru) live2d-widget-model-haruto live2d-widget-model-hibiki live2d-widget-model-hijiki live2d-widget-model-izumi live2d-widget-model-koharu live2d-widget-model-miku live2d-widget-model-ni-j live2d-widget-model-nico live2d-widget-model-nietzsche live2d-widget-model-nipsilon live2d-widget-model-nito live2d-widget-model-shizuku live2d-widget-model-tororo live2d-widget-model-tsumiki live2d-widget-model-unitychan live2d-widget-model-wanko live2d-widget-model-z16 安装黑猫模型
 1 $cnpm i live2d-widget-model-hijiki --save 配置宠物 编辑配置文件~/文档/hexo/_config.yml,在最下方添加如下配置信息启用宠物
