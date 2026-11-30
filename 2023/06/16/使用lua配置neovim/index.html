@@ -1,9 +1,9 @@
-<!doctype html><html lang=zh-CN data-theme=light><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content="#9400D3" media="(prefers-color-scheme: light)"><meta name=generator content="Hugo 0.170.1"><meta itemprop=name content="使用Lua配置Neovim"><meta itemprop=description content><meta name=description content><meta itemprop=datePublished zgotmplz><meta itemprop=dateModified zgotmplz><meta itemprop=image content="/"><meta itemprop=keywords content="Hugo,Linux,Hexo,Physics"><link type=text/css rel=stylesheet href=https://s4.zstatic.net/ajax/libs/font-awesome/6.7.2/css/all.min.css><link type=text/css rel=stylesheet href=https://s4.zstatic.net/ajax/libs/animate.css/3.1.1/animate.min.css><link type=text/css rel=stylesheet href=https://s4.zstatic.net/ajax/libs/viewerjs/1.11.6/viewer.min.css><link rel=stylesheet href="../../../../css/main.min.css?=1795845953"><style type=text/css>.post-footer hr:after{content:""}.flinks-list-footer hr:after{content:""}</style><link rel=stylesheet type=text/css href="../../../../css/custom_style.css?=1795845953"><script type=text/javascript>(function(){localDB={set:function(e,t,n){if(n===0)return;const s=new Date,o=n*864e5,i={value:t,expiry:s.getTime()+o};localStorage.setItem(e,JSON.stringify(i))},get:function(e){const t=localStorage.getItem(e);if(!t)return 0[0];const n=JSON.parse(t),s=new Date;return s.getTime()>n.expiry?(localStorage.removeItem(e),0[0]):n.value}},theme={active:function(){const e=localDB.get("theme");if(e==null)return;theme.toggle(e),window.matchMedia("(prefers-color-scheme: dark)").addListener(function(e){theme.toggle(e.matches?"dark":"light")})},toggle:function(e){document.documentElement.setAttribute("data-theme",e),localDB.set("theme",e,2);const t=document.querySelector("iframe.giscus-frame");if(t){const n={setConfig:{theme:e}};t.contentWindow.postMessage({giscus:n},"https://giscus.app")}}},theme.active()})(window)</script><script type=text/javascript>document.addEventListener("DOMContentLoaded",()=>{var e=document.createElement("script");e.charset="UTF-8",e.src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js",e.async=!1,e.defer=!0,document.head.appendChild(e),e.onload=function(){NexT.utils.fmtBusuanzi()}})</script><title>使用Lua配置Neovim - BNU-FZH</title><noscript><link rel=stylesheet href=../../../../css/noscript.css></noscript></head><body itemscope itemtype=http://schema.org/WebPage class=use-motion><div class=headband></div><main class=main><header class=header itemscope itemtype=http://schema.org/WPHeader><div class=header-inner><div class=site-brand-container><div class=site-nav-toggle><div class=toggle aria-label role=button><span class=toggle-line></span>
+<!doctype html><html lang=zh-CN data-theme=light><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content="#9400D3" media="(prefers-color-scheme: light)"><meta name=generator content="Hugo 0.170.1"><meta itemprop=name content="使用Lua配置Neovim"><meta itemprop=description content><meta name=description content><meta itemprop=datePublished zgotmplz><meta itemprop=dateModified zgotmplz><meta itemprop=image content="/"><meta itemprop=keywords content="Hugo,Linux,Hexo,Physics"><link type=text/css rel=stylesheet href=https://s4.zstatic.net/ajax/libs/font-awesome/6.7.2/css/all.min.css><link type=text/css rel=stylesheet href=https://s4.zstatic.net/ajax/libs/animate.css/3.1.1/animate.min.css><link type=text/css rel=stylesheet href=https://s4.zstatic.net/ajax/libs/viewerjs/1.11.6/viewer.min.css><link rel=stylesheet href="../../../../css/main.min.css?=1796013984"><style type=text/css>.post-footer hr:after{content:""}.flinks-list-footer hr:after{content:""}</style><link rel=stylesheet type=text/css href="../../../../css/custom_style.css?=1796013984"><script type=text/javascript>(function(){localDB={set:function(e,t,n){if(n===0)return;const s=new Date,o=n*864e5,i={value:t,expiry:s.getTime()+o};localStorage.setItem(e,JSON.stringify(i))},get:function(e){const t=localStorage.getItem(e);if(!t)return 0[0];const n=JSON.parse(t),s=new Date;return s.getTime()>n.expiry?(localStorage.removeItem(e),0[0]):n.value}},theme={active:function(){const e=localDB.get("theme");if(e==null)return;theme.toggle(e),window.matchMedia("(prefers-color-scheme: dark)").addListener(function(e){theme.toggle(e.matches?"dark":"light")})},toggle:function(e){document.documentElement.setAttribute("data-theme",e),localDB.set("theme",e,2);const t=document.querySelector("iframe.giscus-frame");if(t){const n={setConfig:{theme:e}};t.contentWindow.postMessage({giscus:n},"https://giscus.app")}}},theme.active()})(window)</script><script type=text/javascript>document.addEventListener("DOMContentLoaded",()=>{var e=document.createElement("script");e.charset="UTF-8",e.src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js",e.async=!1,e.defer=!0,document.head.appendChild(e),e.onload=function(){NexT.utils.fmtBusuanzi()}})</script><title>使用Lua配置Neovim - BNU-FZH</title><noscript><link rel=stylesheet href=../../../../css/noscript.css></noscript></head><body itemscope itemtype=http://schema.org/WebPage class=use-motion><div class=headband></div><main class=main><header class=header itemscope itemtype=http://schema.org/WPHeader><div class=header-inner><div class=site-brand-container><div class=site-nav-toggle><div class=toggle aria-label role=button><span class=toggle-line></span>
 <span class=toggle-line></span>
-<span class=toggle-line></span></div></div><div class=site-meta><a href=../../../../ class=brand rel=start><i class=logo-line></i><h1 class=site-title>BNU-FZH</h1><i class=logo-line></i></a><p class=site-subtitle itemprop=description>fengzhenhua@outlook.com</p></div><div class=site-nav-right><div class="toggle popup-trigger"><i class="fa fa-search fa-fw fa-lg"></i></div></div></div><nav class=site-nav><ul class="main-menu menu"><li class="menu-item menu-item-home"><a href=../../../../ class=hvr-icon-pulse rel=section><i class="fa fa-home hvr-icon"></i>首页</a></li><li class="menu-item menu-item-about"><a href=../../../../about.html class=hvr-icon-pulse rel=section><i class="fa fa-user hvr-icon"></i>关于</a></li><li class="menu-item menu-item-导航"><a href=../../../../%E5%AF%BC%E8%88%AA/ class=hvr-icon-pulse rel=section><i class="fa fa-fa fa-paper-plane hvr-icon"></i>导航</a></li><li class="menu-item menu-item-软件"><a href=../../../../%E8%BD%AF%E4%BB%B6/ class=hvr-icon-pulse rel=section><i class="fa fa-fa fa-briefcase hvr-icon"></i>软件</a></li><li class="menu-item menu-item-收藏"><a href=../../../../%E6%94%B6%E8%97%8F/ class=hvr-icon-pulse rel=section><i class="fa fa-fa fa-folder hvr-icon"></i>收藏</a></li><li class="menu-item menu-item-工作"><a href=../../../../%E5%B7%A5%E4%BD%9C/ class=hvr-icon-pulse rel=section><i class="fa fa-fa fa-folder hvr-icon"></i>工作</a></li><li class="menu-item menu-item-search"><a role=button class="popup-trigger hvr-icon-pulse"><i class="fa fa-search fa-fw hvr-icon"></i>搜索</a></li></ul></nav><div class=search-pop-overlay><div class="popup search-popup"><div class=search-header><span class=search-icon><i class="fa fa-search"></i></span><div class=search-input-container><input autocomplete=off autocapitalize=off maxlength=80 placeholder=搜索... spellcheck=false type=search class=search-input></div><span class=popup-btn-close role=button><i class="fa fa-times-circle"></i></span></div><div class="search-result-container no-result"><div class=search-result-icon><i class="fa fa-spinner fa-pulse fa-5x"></i></div></div></div></div></div><div class="toggle sidebar-toggle" role=button><span class=toggle-line></span>
+<span class=toggle-line></span></div></div><div class=site-meta><a href=../../../../ class=brand rel=start><i class=logo-line></i><h1 class=site-title>BNU-FZH</h1><i class=logo-line></i></a><p class=site-subtitle itemprop=description>fengzhenhua@outlook.com</p></div><div class=site-nav-right><div class="toggle popup-trigger"><i class="fa fa-search fa-fw fa-lg"></i></div></div></div><nav class=site-nav><ul class="main-menu menu"><li class="menu-item menu-item-home"><a href=../../../../ class=hvr-icon-pulse rel=section><i class="fa fa-home hvr-icon"></i>首页</a></li><li class="menu-item menu-item-about"><a href=../../../../about.html class=hvr-icon-pulse rel=section><i class="fa fa-user hvr-icon"></i>关于</a></li><li class="menu-item menu-item-archives"><a href=../../../../archives/ class=hvr-icon-pulse rel=section><i class="fa fa-fa fa-archive hvr-icon"></i>归档
+<span class=badge>590</span></a></li><li class="menu-item menu-item-导航"><a href=../../../../%E5%AF%BC%E8%88%AA/ class=hvr-icon-pulse rel=section><i class="fa fa-fa-solid fa-globe hvr-icon"></i>导航</a></li><li class="menu-item menu-item-软件"><a href=../../../../%E8%BD%AF%E4%BB%B6/ class=hvr-icon-pulse rel=section><i class="fa fa-fa-solid fa-cubes hvr-icon"></i>软件</a></li><li class="menu-item menu-item-收藏"><a href=../../../../%E6%94%B6%E8%97%8F/ class=hvr-icon-pulse rel=section><i class="fa fa-fa-solid fa-star hvr-icon"></i>收藏</a></li><li class="menu-item menu-item-工作"><a href=../../../../%E5%B7%A5%E4%BD%9C/ class=hvr-icon-pulse rel=section><i class="fa fa-fa-solid fa-business-time hvr-icon"></i>工作</a></li><li class="menu-item menu-item-search"><a role=button class="popup-trigger hvr-icon-pulse"><i class="fa fa-search fa-fw hvr-icon"></i>搜索</a></li></ul></nav><div class=search-pop-overlay><div class="popup search-popup"><div class=search-header><span class=search-icon><i class="fa fa-search"></i></span><div class=search-input-container><input autocomplete=off autocapitalize=off maxlength=80 placeholder=搜索... spellcheck=false type=search class=search-input></div><span class=popup-btn-close role=button><i class="fa fa-times-circle"></i></span></div><div class="search-result-container no-result"><div class=search-result-icon><i class="fa fa-spinner fa-pulse fa-5x"></i></div></div></div></div></div><div class="toggle sidebar-toggle" role=button><span class=toggle-line></span>
 <span class=toggle-line></span>
-<span class=toggle-line></span></div><aside class=sidebar><div class="sidebar-inner sidebar-nav-active sidebar-toc-active"><ul class=sidebar-nav><li class=sidebar-nav-toc>文章目录</li><li class=sidebar-nav-overview>站点概览</li></ul><div class=sidebar-panel-container><div class="post-toc-wrap sidebar-panel"><div class="post-toc animated"><nav id=TableOfContents><ul><li><a href=#-localsharenvimmason>&ndash; :h mason-default-settings
-&ndash; ~/.local/share/nvim/mason</a></li></ul></nav></div></div><div class="site-overview-wrap sidebar-panel"><div class="site-author site-overview-item animated" itemprop=author itemscope itemtype=http://schema.org/Person><p class=site-author-name itemprop=name></p><div class=site-description itemprop=description></div></div><div class="links-of-social site-overview-item animated"><span class=links-of-social-item><a href=https://www.zxxk.com/ title="学科资源 → https://www.zxxk.com/" rel=noopener class=hvr-icon-pulse target=_blank><i class="fa-solid fa-cloud fa-fw hvr-icon"></i>
+<span class=toggle-line></span></div><aside class=sidebar><div class="sidebar-inner sidebar-nav-active sidebar-toc-active"><ul class=sidebar-nav><li class=sidebar-nav-toc>文章目录</li><li class=sidebar-nav-overview>站点概览</li></ul><div class=sidebar-panel-container><div class="post-toc-wrap sidebar-panel"><div class="post-toc animated"><nav id=TableOfContents></nav></div></div><div class="site-overview-wrap sidebar-panel"><div class="site-author site-overview-item animated" itemprop=author itemscope itemtype=http://schema.org/Person><p class=site-author-name itemprop=name></p><div class=site-description itemprop=description></div></div><div class="links-of-social site-overview-item animated"><span class=links-of-social-item><a href=https://www.zxxk.com/ title="学科资源 → https://www.zxxk.com/" rel=noopener class=hvr-icon-pulse target=_blank><i class="fa-solid fa-cloud fa-fw hvr-icon"></i>
 学科资源
 </a></span><span class=links-of-social-item><a href=https://zujuan.xkw.com/ title="组卷题库 → https://zujuan.xkw.com/" rel=noopener class=hvr-icon-pulse target=_blank><i class="fa-solid fa-cloud fa-fw hvr-icon"></i>
 组卷题库
@@ -185,541 +185,994 @@ Simplete</a></span></div></div></div></div></aside><div class=sidebar-dimmer></d
 </span></span><span class=line><span class=cl><span class=s2>&#34; If you want to use snippet for multiple filetypes, you can `g:vsnip_filetypes` for it.
 </span></span></span><span class=line><span class=cl><span class=s2>let g:vsnip_filetypes = {}
 </span></span></span><span class=line><span class=cl><span class=s2>let g:vsnip_filetypes.javascriptreact = [&#39;javascript&#39;]
-</span></span></span><span class=line><span class=cl><span class=s2>let g:vsnip_filetypes.typescriptreact = [&#39;typescript&#39;]</span></span></span></code></pre></td></tr></table></div></div><ol start=3><li>在<code>~/.config/nvim/</code>下建立目录<code>lua</code>,同时在<code>lua</code>下建立两个目录<code>lsp</code>和<code>plg</code>，其中前者用来存放和<code>language service</code>相关的<code>lua</code>配置文件，后者用来存放和插件<code>plugin</code>相关的文件。</li></ol><p>{% code ~/.config/nvim/plg/plugins.lua lang:lua %}
-return require(&lsquo;packer&rsquo;).startup(function()
-&ndash; Packer can manage itself
-use &lsquo;wbthomason/packer.nvim&rsquo;
-&ndash; Lspconfig & maso & mason-lspconfig
-use {
-&ldquo;neovim/nvim-lspconfig&rdquo;,
-&ldquo;williamboman/mason.nvim&rdquo;,
-&ldquo;williamboman/mason-lspconfig.nvim&rdquo;,
-}
-&ndash; 添加latex插件vimtex
-&ndash;use {&rsquo;lervag/vimtex&rsquo;}
-use {&lsquo;mhinz/neovim-remote&rsquo;}
-&ndash; 添加neovim主题tokyonight
-use {&lsquo;
-<a href=https://gitee.com/rux_plugin/tokyonight.nvim%27%7d title="https://gitee.com/rux_plugin/tokyonight.nvim'}" rel="noopener external nofollow noreferrer" target=_blank class=exturl>https://gitee.com/rux_plugin/tokyonight.nvim'}
-</a>&ndash; &ndash; nvim-cmp
-use &lsquo;
-<a href=https://gitee.com/nvim-plugin/cmp-nvim-lsp%27 title="https://gitee.com/nvim-plugin/cmp-nvim-lsp'" rel="noopener external nofollow noreferrer" target=_blank class=exturl>https://gitee.com/nvim-plugin/cmp-nvim-lsp'
-</a>&ndash; { name = nvim_lsp }
-use &lsquo;
-<a href=https://gitee.com/nvim-plugin/cmp-buffer%27 title="https://gitee.com/nvim-plugin/cmp-buffer'" rel="noopener external nofollow noreferrer" target=_blank class=exturl>https://gitee.com/nvim-plugin/cmp-buffer'
-</a>&ndash; { name = &lsquo;buffer&rsquo; },
-use &lsquo;
-<a href=https://gitee.com/uomer/cmp-path%27 title="https://gitee.com/uomer/cmp-path'" rel="noopener external nofollow noreferrer" target=_blank class=exturl>https://gitee.com/uomer/cmp-path'
-</a>&ndash; { name = &lsquo;path&rsquo; }
-use &lsquo;
-<a href=https://gitee.com/cangmj/cmp-cmdline%27 title="https://gitee.com/cangmj/cmp-cmdline'" rel="noopener external nofollow noreferrer" target=_blank class=exturl>https://gitee.com/cangmj/cmp-cmdline'
-</a>&ndash; { name = &lsquo;cmdline&rsquo; }
-use &lsquo;
-<a href=https://gitee.com/uomer/nvim-cmp%27 title="https://gitee.com/uomer/nvim-cmp'" rel="noopener external nofollow noreferrer" target=_blank class=exturl>https://gitee.com/uomer/nvim-cmp'
-</a>&ndash; vsnip
-use &lsquo;
-<a href=https://gitee.com/dw8603/cmp-vsnip%27 title="https://gitee.com/dw8603/cmp-vsnip'" rel="noopener external nofollow noreferrer" target=_blank class=exturl>https://gitee.com/dw8603/cmp-vsnip'
-</a>&ndash; { name = &lsquo;vsnip&rsquo; }
-use &lsquo;
-<a href=https://gitee.com/dw8603/vim-vsnip%27 title="https://gitee.com/dw8603/vim-vsnip'" rel="noopener external nofollow noreferrer" target=_blank class=exturl>https://gitee.com/dw8603/vim-vsnip'
-</a>use &lsquo;
-<a href=https://gitee.com/giteeguangwei/friendly-snippets%27 title="https://gitee.com/giteeguangwei/friendly-snippets'" rel="noopener external nofollow noreferrer" target=_blank class=exturl>https://gitee.com/giteeguangwei/friendly-snippets'
-</a>&ndash; lspkind
-use &lsquo;
-<a href=https://gitee.com/william135/lspkind.nvim%27 title="https://gitee.com/william135/lspkind.nvim'" rel="noopener external nofollow noreferrer" target=_blank class=exturl>https://gitee.com/william135/lspkind.nvim'
-</a>&ndash; lsp UI美化
-use{&lsquo;
-<a href=https://gitee.com/william135/lspsaga.nvim%27%7d title="https://gitee.com/william135/lspsaga.nvim'}" rel="noopener external nofollow noreferrer" target=_blank class=exturl>https://gitee.com/william135/lspsaga.nvim'}
-</a>&ndash; 借用了vim插件，因为二者是兼容的，速度上vim-latex更快
-use{&lsquo;
-<a href=https://gitee.com/fengzhenhua/vim-latex%27%7d title="https://gitee.com/fengzhenhua/vim-latex'}" rel="noopener external nofollow noreferrer" target=_blank class=exturl>https://gitee.com/fengzhenhua/vim-latex'}
-</a>&ndash; 自动插入模板
-use{&lsquo;
-<a href=https://gitee.com/fengzhenhua/vim-template%27%7d title="https://gitee.com/fengzhenhua/vim-template'}" rel="noopener external nofollow noreferrer" target=_blank class=exturl>https://gitee.com/fengzhenhua/vim-template'}
-</a>&ndash; 旧式片段插入程序
-use{&lsquo;
-<a href=https://gitee.com/fengzhenhua/ultisnips%27%7d title="https://gitee.com/fengzhenhua/ultisnips'}" rel="noopener external nofollow noreferrer" target=_blank class=exturl>https://gitee.com/fengzhenhua/ultisnips'}
-</a>use{&lsquo;
-<a href=https://gitee.com/fengzhenhua/vim-snippets%27%7d title="https://gitee.com/fengzhenhua/vim-snippets'}" rel="noopener external nofollow noreferrer" target=_blank class=exturl>https://gitee.com/fengzhenhua/vim-snippets'}
-</a>end)
-{% endcode %}</p><p>{% code ~/.config/nvim/plg/cmp.lua lang:lua %}</p><p>local cmp = require(&ldquo;cmp&rdquo;)
-local lspkind = require(&ldquo;lspkind&rdquo;)
-cmp.setup({
-&ndash; 设置代码片段引擎，用于根据代码片段补全
-snippet = {
-expand = function(args)
-&ndash; For <code>vsnip</code> users.
-vim.fn
-<a href=args.body title=&ldquo;vsnip#anonymous&rdquo;>&ldquo;vsnip#anonymous&rdquo;</a></p><pre><code>        -- For `luasnip` users.
-        -- require('luasnip').lsp_expand(args.body)
-
-        -- For `ultisnips` users.
-        --vim.fn[&quot;UltiSnips#Anon&quot;](args.body)
-
-        -- For `snippy` users.
-        -- require'snippy'.expand_snippet(args.body)
-    end,
-},
-
-window = {
-},
-
-mapping = {
-    -- 选择上一个
-    ['&lt;C-p&gt;'] = cmp.mapping.select_prev_item(),
-    -- 选择下一个
-    ['&lt;C-n&gt;'] = cmp.mapping.select_next_item(),
-    -- 出现补全
-    ['&lt;A-.&gt;'] = cmp.mapping(cmp.mapping.complete(), {'i', 'c'}),
-    -- 取消补全
-    ['&lt;A-,&gt;'] = cmp.mapping({
-        i = cmp.mapping.abort(),
-        c = cmp.mapping.close(),
-    }),
-
-    -- 确认使用某个补全项
-    ['&lt;CR&gt;'] = cmp.mapping.confirm({
-        select = true,
-        behavior = cmp.ConfirmBehavior.Replace
-    }),
-
-    -- 向上翻页
-    ['&lt;C-u&gt;'] = cmp.mapping(cmp.mapping.scroll_docs(-4), {'i', 'c'}),
-    -- 向下翻页
-    ['&lt;C-d&gt;'] = cmp.mapping(cmp.mapping.scroll_docs(4), {'i', 'c'}),
-},
-
--- 补全来源
-sources = cmp.config.sources({
-    {name = 'nvim_lsp'},
-    {name = 'vsnip'},
-    {name = 'buffer'},
-    {name = 'path'}
-}),
-
---根据文件类型来选择补全来源
-cmp.setup.filetype('gitcommit', {
-    sources = cmp.config.sources({
-        {name = 'nvim_lsp'},
-        {name = 'vsnip'},
-        {name = 'buffer'}
-    })
-}),
-
--- 命令模式下输入 `/` 启用补全
-cmp.setup.cmdline('/', {
-    mapping = cmp.mapping.preset.cmdline(),
-    sources = {
-        { name = 'buffer' }
-    }
-}),
-
--- 命令模式下输入 `:` 启用补全
-cmp.setup.cmdline(':', {
-    mapping = cmp.mapping.preset.cmdline(),
-    sources = cmp.config.sources({
-        { name = 'path' }
-    }, {
-            { name = 'cmdline' }
-        })
-}),
-
--- 设置补全显示的格式
-formatting = {
-    format = lspkind.cmp_format({
-        with_text = true,
-        maxwidth = 50,
-        before = function(entry, vim_item)
-            vim_item.menu = &quot;[&quot; .. string.upper(entry.source.name) .. &quot;]&quot;
-            return vim_item
-        end
-    }),
-},
-</code></pre><p>})
-{% endcode %}</p><p>{% code ~/.config/nvim/lua/plg/lspsaga.lua lang:lua %}</p><p>local saga = require(&rsquo;lspsaga&rsquo;)
-saga.init_lsp_saga()
-lsp_keybinds.set_keymap = function (bufnr)
-print(&ldquo;set lsp keymap&rdquo;)
-&ndash; 跳转到声明
-vim.api.nvim_buf_set_keymap(bufnr, &ldquo;n&rdquo;, &ldquo;gd&rdquo;, &ldquo;<cmd>Lspsaga peek_definition<cr>&rdquo;, {silent = true, noremap = true})
-&ndash; 跳转到定义
-vim.api.nvim_buf_set_keymap(bufnr, &ldquo;n&rdquo;, &ldquo;gD&rdquo;, &ldquo;<cmd>lua vim.lsp.buf.definition()<cr>&rdquo;, {silent = true, noremap = true})
-&ndash; 显示注释文档
-vim.api.nvim_buf_set_keymap(bufnr, &ldquo;n&rdquo;, &ldquo;gh&rdquo;, &ldquo;<cmd>Lspsaga lsp_finder<cr>&rdquo;, {silent = true, noremap = true})
-&ndash; 跳转到实现
-vim.api.nvim_buf_set_keymap(bufnr, &ldquo;n&rdquo;, &ldquo;gi&rdquo;, &ldquo;<cmd>lua vim.lsp.buf.implementation()<cr>&rdquo;, {silent = true, noremap = true})
-&ndash; 跳转到引用位置
-vim.api.nvim_buf_set_keymap(bufnr, &ldquo;n&rdquo;, &ldquo;gr&rdquo;, &ldquo;<cmd>Lspsaga rename<cr>&rdquo;, {silent = true, noremap = true})
-&ndash; 以浮窗形式显示错误
-vim.api.nvim_buf_set_keymap(bufnr, &ldquo;n&rdquo;, &ldquo;go&rdquo;, &ldquo;<cmd>lua vim.diagnostic.open_float()<cr>&rdquo;, {silent = true, noremap = true})
-vim.api.nvim_buf_set_keymap(bufnr, &ldquo;n&rdquo;, &ldquo;gp&rdquo;, &ldquo;<cmd>lua vim.diagnostic.goto_prev()<cr>&rdquo;, {silent = true, noremap = true})
-vim.api.nvim_buf_set_keymap(bufnr, &ldquo;n&rdquo;, &ldquo;gn&rdquo;, &ldquo;<cmd>lua vim.diagnostic.goto_next()<cr>&rdquo;, {silent = true, noremap = true})
-vim.api.nvim_buf_set_keymap(bufnr, &ldquo;n&rdquo;, &ldquo;<leader>cd&rdquo;, &ldquo;<cmd>Lspsaga show_cursor_diagnostics<cr>&rdquo;, {silent = true, noremap = true})
-vim.api.nvim_buf_set_keymap(bufnr, &ldquo;n&rdquo;, &ldquo;<leader>cd&rdquo;, &ldquo;<cmd>Lspsaga show_line_diagnostics<cr>&rdquo;, {silent = true, noremap = true})
-vim.api.nvim_buf_set_keymap(bufnr, &ldquo;n&rdquo;, &ldquo;<leader>ca&rdquo;, &ldquo;<cmd>Lspsaga code_action<cr>&rdquo;, {silent = true, noremap = true})
-vim.api.nvim_buf_set_keymap(bufnr, &ldquo;v&rdquo;, &ldquo;<leader>ca&rdquo;, &ldquo;<cmd>Lspsaga code_action<cr>&rdquo;, {silent = true, noremap = true})
-end
-{% endcode %}</p><p>{% code ~/.config/nvim/lua/plg/tokyonight.lua lang:lua %}
-&ndash; 配置主题颜色模式为
-vim.g.tokyonight_style = &ldquo;storm&rdquo;
-&ndash; 允许neovim中的终端使用该主题配色
-vim.g.tokyonight_terminal_colors = true
-&ndash; 注释使用斜体
-vim.g.tokyonight_italic_comments = true
-{% endcode %}</p><p>{% code ~/.config/nvim/lua/lsp/setup.lua lang:lua %}</p><h2 id=-localsharenvimmason>&ndash; :h mason-default-settings
-&ndash; ~/.local/share/nvim/mason
-<a class=header-anchor href=#-localsharenvimmason></a></h2><p>local servers = {
-lua_ls = require &ldquo;lsp.lua&rdquo;, &ndash; /lua/lsp/lua.lua
-ltex = require &ldquo;lsp.ltex&rdquo;, &ndash; /lua/lsp/ltex.lua
-}</p><p>require(&ldquo;mason&rdquo;).setup({
-ui = {
-icons = {
-package_installed = &ldquo;✓&rdquo;,
-package_pending = &ldquo;➜&rdquo;,
-package_uninstalled = &ldquo;✗&rdquo;
-}
-}
-})</p><p>&ndash; 添加安装的插件,使用Mason命令查询插件名称
-require(&ldquo;mason-lspconfig&rdquo;).setup {
-ensure_installed = {
-&ldquo;lua_ls&rdquo;,
-&ldquo;rust_analyzer&rdquo;,
-&ldquo;ltex&rdquo;,
-&ldquo;pyright&rdquo;,
-&ldquo;vimls&rdquo;
-},
-}</p><p>local lspconfig = require(&rsquo;lspconfig&rsquo;)</p><p>require(&ldquo;mason-lspconfig&rdquo;).setup_handlers({
-function (server_name)
-require(&ldquo;lspconfig&rdquo;)[server_name].setup{}
-end,
-&ndash; Next, you can provide targeted overrides for specific servers.
-&ndash; set lua_ls
-[&ldquo;lua_ls&rdquo;] = function ()
-lspconfig.lua_ls.setup {
-settings = {
-Lua = {
-diagnostics = {
-globals = { &ldquo;vim&rdquo; }
-}
-}
-}
-}
-end,
-&ndash; set clangd
-[&ldquo;clangd&rdquo;] = function ()
-lspconfig.clangd.setup {
-cmd = {
-&ldquo;clangd&rdquo;,
-&ldquo;&ndash;header-insertion=never&rdquo;,
-&ldquo;&ndash;query-driver=/opt/homebrew/opt/llvm/bin/clang&rdquo;,
-&ldquo;&ndash;all-scopes-completion&rdquo;,
-&ldquo;&ndash;completion-style=detailed&rdquo;,
-}
-}
-end
-})</p><p>{% endcode %}</p><p>{% code ~/.config/nvim/lua/lsp/base.lua lang:lua %}</p><p>&ndash; 设置文件编码格式为 utf-8
-vim.g.encoding = &ldquo;utf-8&rdquo;
-&ndash; 设置终端编码格式为 utf-8
-vim.o.termencoding = &ldquo;utf-8&rdquo;
-&ndash; 开启语法高亮
-vim.o.syntax = &ldquo;enable&rdquo;
-&ndash; 显示相对行号
-vim.o.relativenumber = true
-&ndash; 显示行号
-vim.o.number = true
-&ndash; 高亮所在行
-vim.o.cursorline = true
-&ndash; 自动换行
-vim.o.wrap = true
-&ndash; 显示光标位置
-vim.o.ruler = true
-&ndash; 边输入边搜索
-vim.o.incsearch = true
-&ndash; 开启搜索匹配高亮
-vim.o.hlsearch = true
-&ndash; 搜索时自行判断是否需要忽略大小写
-vim.o.smartcase = true</p><p>&ndash; tab键转换为 4 个空格
-vim.o.tabstop = 4
-vim.o.softtabstop = 4
-vim.o.shiftwidth = 4
-&ndash; 新行对齐当前行，tab转换为空格
-vim.o.expandtab = true
-vim.bo.expandtab = true
-vim.o.autoindent = true
-vim.bo.autoindent = true
-vim.o.smartindent = true</p><p>&ndash; &#171; &#187; 缩进时移动的长度
-vim.o.shiftwidth = 4
-vim.bo.shiftwidth = 4</p><p>&ndash; 使用jk移动光标时，上下方保留8行
-vim.o.scrolloff = 8
-vim.o.sidescrolloff = 8</p><p>&ndash; 设置自动折叠
-vim.o.smartindent = true
-&ndash; 历史命令最多保存1000条
-vim.o.history = 1000
-&ndash; 显示空白字符
-vim.o.list = true
-&ndash; 样式
-vim.o.background = &ldquo;dark&rdquo;
-vim.o.termguicolors = true
-vim.opt.termguicolors = true
-{% endcode %}</p><p>{% code ~/.config/nvim/lua/lsp/lua.lua lang:lua %}</p><p>local runtime_path = vim.split(package.path, &lsquo;;&rsquo;)
-table.insert(runtime_path, &ldquo;lua/?.lua&rdquo;)
-table.insert(runtime_path, &ldquo;lua/?/init.lua&rdquo;)
-return {
-settings = {
-Lua = {
-runtime = {
-&ndash; Tell the language server which version of Lua you&rsquo;re using (most likely LuaJIT in the case of Neovim)
-version = &lsquo;LuaJIT&rsquo;,
-&ndash; Setup your lua path
-path = runtime_path,
-},
-diagnostics = {
-&ndash; Get the language server to recognize the <code>vim</code> global
-globals = {&lsquo;vim&rsquo;},
-},
-workspace = {
-&ndash; Make the server aware of Neovim runtime files
-library = vim.api.nvim_get_runtime_file("", true),
-},
-&ndash; Do not send telemetry data containing a randomized but unique identifier
-telemetry = {
-enable = false
-},
-},
-},
-}
-{% endcode %}</p><p>{% code ~/.config/nvim/lua/lsp/lua.lua lang:lua %}</p><p>local util = require &rsquo;lspconfig.util&rsquo;</p><p>local language_id_mapping = {
-bib = &lsquo;bibtex&rsquo;,
-plaintex = &rsquo;tex&rsquo;,
-rnoweb = &lsquo;sweave&rsquo;,
-rst = &lsquo;restructuredtext&rsquo;,
-tex = &rsquo;latex&rsquo;,
-xhtml = &lsquo;xhtml&rsquo;,
-pandoc = &lsquo;markdown&rsquo;,
-}</p><p>local bin_name = &rsquo;ltex-ls&rsquo;
-if vim.fn.has &lsquo;win32&rsquo; == 1 then
-bin_name = bin_name .. &lsquo;.bat&rsquo;
-end</p><p>return {
-default_config = {
-cmd = { bin_name },
-filetypes = { &lsquo;bib&rsquo;, &lsquo;gitcommit&rsquo;, &lsquo;markdown&rsquo;, &lsquo;org&rsquo;, &lsquo;plaintex&rsquo;, &lsquo;rst&rsquo;, &lsquo;rnoweb&rsquo;, &rsquo;tex&rsquo;, &lsquo;pandoc&rsquo; },
-root_dir = util.find_git_ancestor,
-single_file_support = true,
-get_language_id = function(_, filetype)
-local language_id = language_id_mapping[filetype]
-if language_id then
-return language_id
-else
-return filetype
-end
-end,
-},
-docs = {
-description = [=[
-https://github.com/valentjn/ltex-ls</p><p>LTeX Language Server: LSP language server for LanguageTool 🔍✔️ with support for LaTeX 🎓, Markdown 📝, and others</p><p>To install, download the latest
-<a href=https://github.com/valentjn/ltex-ls/releases title=release rel="noopener external nofollow noreferrer" target=_blank class=exturl>release
-</a>and ensure <code>ltex-ls</code> is on your path.</p><p>This server accepts configuration via the <code>settings</code> key.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt id=hl-1-1><a class=lnlinks href=#hl-1-1>1</a>
-</span><span class=lnt id=hl-1-2><a class=lnlinks href=#hl-1-2>2</a>
-</span><span class=lnt id=hl-1-3><a class=lnlinks href=#hl-1-3>3</a>
-</span><span class=lnt id=hl-1-4><a class=lnlinks href=#hl-1-4>4</a>
-</span><span class=lnt id=hl-1-5><a class=lnlinks href=#hl-1-5>5</a>
-</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-lua data-lang=lua><span class=line><span class=cl><span class=n>settings</span> <span class=o>=</span> <span class=p>{</span>
+</span></span></span><span class=line><span class=cl><span class=s2>let g:vsnip_filetypes.typescriptreact = [&#39;typescript&#39;]</span></span></span></code></pre></td></tr></table></div></div><ol start=3><li>在<code>~/.config/nvim/</code>下建立目录<code>lua</code>,同时在<code>lua</code>下建立两个目录<code>lsp</code>和<code>plg</code>，其中前者用来存放和<code>language service</code>相关的<code>lua</code>配置文件，后者用来存放和插件<code>plugin</code>相关的文件。</li></ol><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt id=hl-1-1><a class=lnlinks href=#hl-1-1> 1</a>
+</span><span class=lnt id=hl-1-2><a class=lnlinks href=#hl-1-2> 2</a>
+</span><span class=lnt id=hl-1-3><a class=lnlinks href=#hl-1-3> 3</a>
+</span><span class=lnt id=hl-1-4><a class=lnlinks href=#hl-1-4> 4</a>
+</span><span class=lnt id=hl-1-5><a class=lnlinks href=#hl-1-5> 5</a>
+</span><span class=lnt id=hl-1-6><a class=lnlinks href=#hl-1-6> 6</a>
+</span><span class=lnt id=hl-1-7><a class=lnlinks href=#hl-1-7> 7</a>
+</span><span class=lnt id=hl-1-8><a class=lnlinks href=#hl-1-8> 8</a>
+</span><span class=lnt id=hl-1-9><a class=lnlinks href=#hl-1-9> 9</a>
+</span><span class=lnt id=hl-1-10><a class=lnlinks href=#hl-1-10>10</a>
+</span><span class=lnt id=hl-1-11><a class=lnlinks href=#hl-1-11>11</a>
+</span><span class=lnt id=hl-1-12><a class=lnlinks href=#hl-1-12>12</a>
+</span><span class=lnt id=hl-1-13><a class=lnlinks href=#hl-1-13>13</a>
+</span><span class=lnt id=hl-1-14><a class=lnlinks href=#hl-1-14>14</a>
+</span><span class=lnt id=hl-1-15><a class=lnlinks href=#hl-1-15>15</a>
+</span><span class=lnt id=hl-1-16><a class=lnlinks href=#hl-1-16>16</a>
+</span><span class=lnt id=hl-1-17><a class=lnlinks href=#hl-1-17>17</a>
+</span><span class=lnt id=hl-1-18><a class=lnlinks href=#hl-1-18>18</a>
+</span><span class=lnt id=hl-1-19><a class=lnlinks href=#hl-1-19>19</a>
+</span><span class=lnt id=hl-1-20><a class=lnlinks href=#hl-1-20>20</a>
+</span><span class=lnt id=hl-1-21><a class=lnlinks href=#hl-1-21>21</a>
+</span><span class=lnt id=hl-1-22><a class=lnlinks href=#hl-1-22>22</a>
+</span><span class=lnt id=hl-1-23><a class=lnlinks href=#hl-1-23>23</a>
+</span><span class=lnt id=hl-1-24><a class=lnlinks href=#hl-1-24>24</a>
+</span><span class=lnt id=hl-1-25><a class=lnlinks href=#hl-1-25>25</a>
+</span><span class=lnt id=hl-1-26><a class=lnlinks href=#hl-1-26>26</a>
+</span><span class=lnt id=hl-1-27><a class=lnlinks href=#hl-1-27>27</a>
+</span><span class=lnt id=hl-1-28><a class=lnlinks href=#hl-1-28>28</a>
+</span><span class=lnt id=hl-1-29><a class=lnlinks href=#hl-1-29>29</a>
+</span><span class=lnt id=hl-1-30><a class=lnlinks href=#hl-1-30>30</a>
+</span><span class=lnt id=hl-1-31><a class=lnlinks href=#hl-1-31>31</a>
+</span><span class=lnt id=hl-1-32><a class=lnlinks href=#hl-1-32>32</a>
+</span><span class=lnt id=hl-1-33><a class=lnlinks href=#hl-1-33>33</a>
+</span><span class=lnt id=hl-1-34><a class=lnlinks href=#hl-1-34>34</a>
+</span><span class=lnt id=hl-1-35><a class=lnlinks href=#hl-1-35>35</a>
+</span><span class=lnt id=hl-1-36><a class=lnlinks href=#hl-1-36>36</a>
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-lua data-lang=lua><span class=line><span class=cl><span class=kr>return</span> <span class=n>require</span><span class=p>(</span><span class=s1>&#39;packer&#39;</span><span class=p>).</span><span class=n>startup</span><span class=p>(</span><span class=kr>function</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>	<span class=c1>-- Packer can manage itself</span>
+</span></span><span class=line><span class=cl>	<span class=n>use</span> <span class=s1>&#39;wbthomason/packer.nvim&#39;</span>
+</span></span><span class=line><span class=cl>	<span class=c1>-- Lspconfig &amp; maso &amp; mason-lspconfig</span>
+</span></span><span class=line><span class=cl>	<span class=n>use</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>		<span class=s2>&#34;neovim/nvim-lspconfig&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>		<span class=s2>&#34;williamboman/mason.nvim&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>		<span class=s2>&#34;williamboman/mason-lspconfig.nvim&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>	<span class=p>}</span>
+</span></span><span class=line><span class=cl>        <span class=c1>-- 添加latex插件vimtex</span>
+</span></span><span class=line><span class=cl>	<span class=c1>--use {&#39;lervag/vimtex&#39;}</span>
+</span></span><span class=line><span class=cl>    <span class=n>use</span> <span class=p>{</span><span class=s1>&#39;mhinz/neovim-remote&#39;</span><span class=p>}</span>
+</span></span><span class=line><span class=cl>        <span class=c1>-- 添加neovim主题tokyonight</span>
+</span></span><span class=line><span class=cl>	<span class=n>use</span> <span class=p>{</span><span class=s1>&#39;https://gitee.com/rux_plugin/tokyonight.nvim&#39;</span><span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=c1>--	-- nvim-cmp</span>
+</span></span><span class=line><span class=cl> 	<span class=n>use</span> <span class=s1>&#39;https://gitee.com/nvim-plugin/cmp-nvim-lsp&#39;</span> <span class=c1>-- { name = nvim_lsp }</span>
+</span></span><span class=line><span class=cl> 	<span class=n>use</span> <span class=s1>&#39;https://gitee.com/nvim-plugin/cmp-buffer&#39;</span>   <span class=c1>-- { name = &#39;buffer&#39; },</span>
+</span></span><span class=line><span class=cl> 	<span class=n>use</span> <span class=s1>&#39;https://gitee.com/uomer/cmp-path&#39;</span>     <span class=c1>-- { name = &#39;path&#39; }</span>
+</span></span><span class=line><span class=cl> 	<span class=n>use</span> <span class=s1>&#39;https://gitee.com/cangmj/cmp-cmdline&#39;</span>  <span class=c1>-- { name = &#39;cmdline&#39; }</span>
+</span></span><span class=line><span class=cl> 	<span class=n>use</span> <span class=s1>&#39;https://gitee.com/uomer/nvim-cmp&#39;</span>
+</span></span><span class=line><span class=cl> 	<span class=c1>-- vsnip</span>
+</span></span><span class=line><span class=cl> 	<span class=n>use</span> <span class=s1>&#39;https://gitee.com/dw8603/cmp-vsnip&#39;</span>    <span class=c1>-- { name = &#39;vsnip&#39; }</span>
+</span></span><span class=line><span class=cl> 	<span class=n>use</span> <span class=s1>&#39;https://gitee.com/dw8603/vim-vsnip&#39;</span>
+</span></span><span class=line><span class=cl> 	<span class=n>use</span> <span class=s1>&#39;https://gitee.com/giteeguangwei/friendly-snippets&#39;</span>
+</span></span><span class=line><span class=cl> 	<span class=c1>-- lspkind</span>
+</span></span><span class=line><span class=cl> 	<span class=n>use</span> <span class=s1>&#39;https://gitee.com/william135/lspkind.nvim&#39;</span>
+</span></span><span class=line><span class=cl>    <span class=c1>-- lsp UI美化</span>
+</span></span><span class=line><span class=cl>    <span class=n>use</span><span class=p>{</span><span class=s1>&#39;https://gitee.com/william135/lspsaga.nvim&#39;</span><span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=c1>-- 借用了vim插件，因为二者是兼容的，速度上vim-latex更快</span>
+</span></span><span class=line><span class=cl>    <span class=n>use</span><span class=p>{</span><span class=s1>&#39;https://gitee.com/fengzhenhua/vim-latex&#39;</span><span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=c1>-- 自动插入模板</span>
+</span></span><span class=line><span class=cl>    <span class=n>use</span><span class=p>{</span><span class=s1>&#39;https://gitee.com/fengzhenhua/vim-template&#39;</span><span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=c1>-- 旧式片段插入程序</span>
+</span></span><span class=line><span class=cl>    <span class=n>use</span><span class=p>{</span><span class=s1>&#39;https://gitee.com/fengzhenhua/ultisnips&#39;</span><span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=n>use</span><span class=p>{</span><span class=s1>&#39;https://gitee.com/fengzhenhua/vim-snippets&#39;</span><span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=kr>end</span><span class=p>)</span></span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt id=hl-2-1><a class=lnlinks href=#hl-2-1> 1</a>
+</span><span class=lnt id=hl-2-2><a class=lnlinks href=#hl-2-2> 2</a>
+</span><span class=lnt id=hl-2-3><a class=lnlinks href=#hl-2-3> 3</a>
+</span><span class=lnt id=hl-2-4><a class=lnlinks href=#hl-2-4> 4</a>
+</span><span class=lnt id=hl-2-5><a class=lnlinks href=#hl-2-5> 5</a>
+</span><span class=lnt id=hl-2-6><a class=lnlinks href=#hl-2-6> 6</a>
+</span><span class=lnt id=hl-2-7><a class=lnlinks href=#hl-2-7> 7</a>
+</span><span class=lnt id=hl-2-8><a class=lnlinks href=#hl-2-8> 8</a>
+</span><span class=lnt id=hl-2-9><a class=lnlinks href=#hl-2-9> 9</a>
+</span><span class=lnt id=hl-2-10><a class=lnlinks href=#hl-2-10>10</a>
+</span><span class=lnt id=hl-2-11><a class=lnlinks href=#hl-2-11>11</a>
+</span><span class=lnt id=hl-2-12><a class=lnlinks href=#hl-2-12>12</a>
+</span><span class=lnt id=hl-2-13><a class=lnlinks href=#hl-2-13>13</a>
+</span><span class=lnt id=hl-2-14><a class=lnlinks href=#hl-2-14>14</a>
+</span><span class=lnt id=hl-2-15><a class=lnlinks href=#hl-2-15>15</a>
+</span><span class=lnt id=hl-2-16><a class=lnlinks href=#hl-2-16>16</a>
+</span><span class=lnt id=hl-2-17><a class=lnlinks href=#hl-2-17>17</a>
+</span><span class=lnt id=hl-2-18><a class=lnlinks href=#hl-2-18>18</a>
+</span><span class=lnt id=hl-2-19><a class=lnlinks href=#hl-2-19>19</a>
+</span><span class=lnt id=hl-2-20><a class=lnlinks href=#hl-2-20>20</a>
+</span><span class=lnt id=hl-2-21><a class=lnlinks href=#hl-2-21>21</a>
+</span><span class=lnt id=hl-2-22><a class=lnlinks href=#hl-2-22>22</a>
+</span><span class=lnt id=hl-2-23><a class=lnlinks href=#hl-2-23>23</a>
+</span><span class=lnt id=hl-2-24><a class=lnlinks href=#hl-2-24>24</a>
+</span><span class=lnt id=hl-2-25><a class=lnlinks href=#hl-2-25>25</a>
+</span><span class=lnt id=hl-2-26><a class=lnlinks href=#hl-2-26>26</a>
+</span><span class=lnt id=hl-2-27><a class=lnlinks href=#hl-2-27>27</a>
+</span><span class=lnt id=hl-2-28><a class=lnlinks href=#hl-2-28>28</a>
+</span><span class=lnt id=hl-2-29><a class=lnlinks href=#hl-2-29>29</a>
+</span><span class=lnt id=hl-2-30><a class=lnlinks href=#hl-2-30>30</a>
+</span><span class=lnt id=hl-2-31><a class=lnlinks href=#hl-2-31>31</a>
+</span><span class=lnt id=hl-2-32><a class=lnlinks href=#hl-2-32>32</a>
+</span><span class=lnt id=hl-2-33><a class=lnlinks href=#hl-2-33>33</a>
+</span><span class=lnt id=hl-2-34><a class=lnlinks href=#hl-2-34>34</a>
+</span><span class=lnt id=hl-2-35><a class=lnlinks href=#hl-2-35>35</a>
+</span><span class=lnt id=hl-2-36><a class=lnlinks href=#hl-2-36>36</a>
+</span><span class=lnt id=hl-2-37><a class=lnlinks href=#hl-2-37>37</a>
+</span><span class=lnt id=hl-2-38><a class=lnlinks href=#hl-2-38>38</a>
+</span><span class=lnt id=hl-2-39><a class=lnlinks href=#hl-2-39>39</a>
+</span><span class=lnt id=hl-2-40><a class=lnlinks href=#hl-2-40>40</a>
+</span><span class=lnt id=hl-2-41><a class=lnlinks href=#hl-2-41>41</a>
+</span><span class=lnt id=hl-2-42><a class=lnlinks href=#hl-2-42>42</a>
+</span><span class=lnt id=hl-2-43><a class=lnlinks href=#hl-2-43>43</a>
+</span><span class=lnt id=hl-2-44><a class=lnlinks href=#hl-2-44>44</a>
+</span><span class=lnt id=hl-2-45><a class=lnlinks href=#hl-2-45>45</a>
+</span><span class=lnt id=hl-2-46><a class=lnlinks href=#hl-2-46>46</a>
+</span><span class=lnt id=hl-2-47><a class=lnlinks href=#hl-2-47>47</a>
+</span><span class=lnt id=hl-2-48><a class=lnlinks href=#hl-2-48>48</a>
+</span><span class=lnt id=hl-2-49><a class=lnlinks href=#hl-2-49>49</a>
+</span><span class=lnt id=hl-2-50><a class=lnlinks href=#hl-2-50>50</a>
+</span><span class=lnt id=hl-2-51><a class=lnlinks href=#hl-2-51>51</a>
+</span><span class=lnt id=hl-2-52><a class=lnlinks href=#hl-2-52>52</a>
+</span><span class=lnt id=hl-2-53><a class=lnlinks href=#hl-2-53>53</a>
+</span><span class=lnt id=hl-2-54><a class=lnlinks href=#hl-2-54>54</a>
+</span><span class=lnt id=hl-2-55><a class=lnlinks href=#hl-2-55>55</a>
+</span><span class=lnt id=hl-2-56><a class=lnlinks href=#hl-2-56>56</a>
+</span><span class=lnt id=hl-2-57><a class=lnlinks href=#hl-2-57>57</a>
+</span><span class=lnt id=hl-2-58><a class=lnlinks href=#hl-2-58>58</a>
+</span><span class=lnt id=hl-2-59><a class=lnlinks href=#hl-2-59>59</a>
+</span><span class=lnt id=hl-2-60><a class=lnlinks href=#hl-2-60>60</a>
+</span><span class=lnt id=hl-2-61><a class=lnlinks href=#hl-2-61>61</a>
+</span><span class=lnt id=hl-2-62><a class=lnlinks href=#hl-2-62>62</a>
+</span><span class=lnt id=hl-2-63><a class=lnlinks href=#hl-2-63>63</a>
+</span><span class=lnt id=hl-2-64><a class=lnlinks href=#hl-2-64>64</a>
+</span><span class=lnt id=hl-2-65><a class=lnlinks href=#hl-2-65>65</a>
+</span><span class=lnt id=hl-2-66><a class=lnlinks href=#hl-2-66>66</a>
+</span><span class=lnt id=hl-2-67><a class=lnlinks href=#hl-2-67>67</a>
+</span><span class=lnt id=hl-2-68><a class=lnlinks href=#hl-2-68>68</a>
+</span><span class=lnt id=hl-2-69><a class=lnlinks href=#hl-2-69>69</a>
+</span><span class=lnt id=hl-2-70><a class=lnlinks href=#hl-2-70>70</a>
+</span><span class=lnt id=hl-2-71><a class=lnlinks href=#hl-2-71>71</a>
+</span><span class=lnt id=hl-2-72><a class=lnlinks href=#hl-2-72>72</a>
+</span><span class=lnt id=hl-2-73><a class=lnlinks href=#hl-2-73>73</a>
+</span><span class=lnt id=hl-2-74><a class=lnlinks href=#hl-2-74>74</a>
+</span><span class=lnt id=hl-2-75><a class=lnlinks href=#hl-2-75>75</a>
+</span><span class=lnt id=hl-2-76><a class=lnlinks href=#hl-2-76>76</a>
+</span><span class=lnt id=hl-2-77><a class=lnlinks href=#hl-2-77>77</a>
+</span><span class=lnt id=hl-2-78><a class=lnlinks href=#hl-2-78>78</a>
+</span><span class=lnt id=hl-2-79><a class=lnlinks href=#hl-2-79>79</a>
+</span><span class=lnt id=hl-2-80><a class=lnlinks href=#hl-2-80>80</a>
+</span><span class=lnt id=hl-2-81><a class=lnlinks href=#hl-2-81>81</a>
+</span><span class=lnt id=hl-2-82><a class=lnlinks href=#hl-2-82>82</a>
+</span><span class=lnt id=hl-2-83><a class=lnlinks href=#hl-2-83>83</a>
+</span><span class=lnt id=hl-2-84><a class=lnlinks href=#hl-2-84>84</a>
+</span><span class=lnt id=hl-2-85><a class=lnlinks href=#hl-2-85>85</a>
+</span><span class=lnt id=hl-2-86><a class=lnlinks href=#hl-2-86>86</a>
+</span><span class=lnt id=hl-2-87><a class=lnlinks href=#hl-2-87>87</a>
+</span><span class=lnt id=hl-2-88><a class=lnlinks href=#hl-2-88>88</a>
+</span><span class=lnt id=hl-2-89><a class=lnlinks href=#hl-2-89>89</a>
+</span><span class=lnt id=hl-2-90><a class=lnlinks href=#hl-2-90>90</a>
+</span><span class=lnt id=hl-2-91><a class=lnlinks href=#hl-2-91>91</a>
+</span><span class=lnt id=hl-2-92><a class=lnlinks href=#hl-2-92>92</a>
+</span><span class=lnt id=hl-2-93><a class=lnlinks href=#hl-2-93>93</a>
+</span><span class=lnt id=hl-2-94><a class=lnlinks href=#hl-2-94>94</a>
+</span><span class=lnt id=hl-2-95><a class=lnlinks href=#hl-2-95>95</a>
+</span><span class=lnt id=hl-2-96><a class=lnlinks href=#hl-2-96>96</a>
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-lua data-lang=lua><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kd>local</span> <span class=n>cmp</span> <span class=o>=</span> <span class=n>require</span><span class=p>(</span><span class=s2>&#34;cmp&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=kd>local</span> <span class=n>lspkind</span> <span class=o>=</span> <span class=n>require</span><span class=p>(</span><span class=s2>&#34;lspkind&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=n>cmp.setup</span><span class=p>({</span>
+</span></span><span class=line><span class=cl>    <span class=c1>-- 设置代码片段引擎，用于根据代码片段补全</span>
+</span></span><span class=line><span class=cl>    <span class=n>snippet</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=n>expand</span> <span class=o>=</span> <span class=kr>function</span><span class=p>(</span><span class=n>args</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            <span class=c1>-- For `vsnip` users.</span>
+</span></span><span class=line><span class=cl>            <span class=n>vim.fn</span><span class=p>[</span><span class=s2>&#34;vsnip#anonymous&#34;</span><span class=p>](</span><span class=n>args.body</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>            <span class=c1>-- For `luasnip` users.</span>
+</span></span><span class=line><span class=cl>            <span class=c1>-- require(&#39;luasnip&#39;).lsp_expand(args.body)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>            <span class=c1>-- For `ultisnips` users.</span>
+</span></span><span class=line><span class=cl>            <span class=c1>--vim.fn[&#34;UltiSnips#Anon&#34;](args.body)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>            <span class=c1>-- For `snippy` users.</span>
+</span></span><span class=line><span class=cl>            <span class=c1>-- require&#39;snippy&#39;.expand_snippet(args.body)</span>
+</span></span><span class=line><span class=cl>        <span class=kr>end</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=p>},</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=n>window</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=p>},</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=n>mapping</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=c1>-- 选择上一个</span>
+</span></span><span class=line><span class=cl>        <span class=p>[</span><span class=s1>&#39;&lt;C-p&gt;&#39;</span><span class=p>]</span> <span class=o>=</span> <span class=n>cmp.mapping</span><span class=p>.</span><span class=n>select_prev_item</span><span class=p>(),</span>
+</span></span><span class=line><span class=cl>        <span class=c1>-- 选择下一个</span>
+</span></span><span class=line><span class=cl>        <span class=p>[</span><span class=s1>&#39;&lt;C-n&gt;&#39;</span><span class=p>]</span> <span class=o>=</span> <span class=n>cmp.mapping</span><span class=p>.</span><span class=n>select_next_item</span><span class=p>(),</span>
+</span></span><span class=line><span class=cl>        <span class=c1>-- 出现补全</span>
+</span></span><span class=line><span class=cl>        <span class=p>[</span><span class=s1>&#39;&lt;A-.&gt;&#39;</span><span class=p>]</span> <span class=o>=</span> <span class=n>cmp.mapping</span><span class=p>(</span><span class=n>cmp.mapping</span><span class=p>.</span><span class=n>complete</span><span class=p>(),</span> <span class=p>{</span><span class=s1>&#39;i&#39;</span><span class=p>,</span> <span class=s1>&#39;c&#39;</span><span class=p>}),</span>
+</span></span><span class=line><span class=cl>        <span class=c1>-- 取消补全</span>
+</span></span><span class=line><span class=cl>        <span class=p>[</span><span class=s1>&#39;&lt;A-,&gt;&#39;</span><span class=p>]</span> <span class=o>=</span> <span class=n>cmp.mapping</span><span class=p>({</span>
+</span></span><span class=line><span class=cl>            <span class=n>i</span> <span class=o>=</span> <span class=n>cmp.mapping</span><span class=p>.</span><span class=n>abort</span><span class=p>(),</span>
+</span></span><span class=line><span class=cl>            <span class=n>c</span> <span class=o>=</span> <span class=n>cmp.mapping</span><span class=p>.</span><span class=n>close</span><span class=p>(),</span>
+</span></span><span class=line><span class=cl>        <span class=p>}),</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=c1>-- 确认使用某个补全项</span>
+</span></span><span class=line><span class=cl>        <span class=p>[</span><span class=s1>&#39;&lt;CR&gt;&#39;</span><span class=p>]</span> <span class=o>=</span> <span class=n>cmp.mapping</span><span class=p>.</span><span class=n>confirm</span><span class=p>({</span>
+</span></span><span class=line><span class=cl>            <span class=n>select</span> <span class=o>=</span> <span class=kc>true</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>            <span class=n>behavior</span> <span class=o>=</span> <span class=n>cmp.ConfirmBehavior</span><span class=p>.</span><span class=n>Replace</span>
+</span></span><span class=line><span class=cl>        <span class=p>}),</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=c1>-- 向上翻页</span>
+</span></span><span class=line><span class=cl>        <span class=p>[</span><span class=s1>&#39;&lt;C-u&gt;&#39;</span><span class=p>]</span> <span class=o>=</span> <span class=n>cmp.mapping</span><span class=p>(</span><span class=n>cmp.mapping</span><span class=p>.</span><span class=n>scroll_docs</span><span class=p>(</span><span class=o>-</span><span class=mi>4</span><span class=p>),</span> <span class=p>{</span><span class=s1>&#39;i&#39;</span><span class=p>,</span> <span class=s1>&#39;c&#39;</span><span class=p>}),</span>
+</span></span><span class=line><span class=cl>        <span class=c1>-- 向下翻页</span>
+</span></span><span class=line><span class=cl>        <span class=p>[</span><span class=s1>&#39;&lt;C-d&gt;&#39;</span><span class=p>]</span> <span class=o>=</span> <span class=n>cmp.mapping</span><span class=p>(</span><span class=n>cmp.mapping</span><span class=p>.</span><span class=n>scroll_docs</span><span class=p>(</span><span class=mi>4</span><span class=p>),</span> <span class=p>{</span><span class=s1>&#39;i&#39;</span><span class=p>,</span> <span class=s1>&#39;c&#39;</span><span class=p>}),</span>
+</span></span><span class=line><span class=cl>    <span class=p>},</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=c1>-- 补全来源</span>
+</span></span><span class=line><span class=cl>    <span class=n>sources</span> <span class=o>=</span> <span class=n>cmp.config</span><span class=p>.</span><span class=n>sources</span><span class=p>({</span>
+</span></span><span class=line><span class=cl>        <span class=p>{</span><span class=n>name</span> <span class=o>=</span> <span class=s1>&#39;nvim_lsp&#39;</span><span class=p>},</span>
+</span></span><span class=line><span class=cl>        <span class=p>{</span><span class=n>name</span> <span class=o>=</span> <span class=s1>&#39;vsnip&#39;</span><span class=p>},</span>
+</span></span><span class=line><span class=cl>        <span class=p>{</span><span class=n>name</span> <span class=o>=</span> <span class=s1>&#39;buffer&#39;</span><span class=p>},</span>
+</span></span><span class=line><span class=cl>        <span class=p>{</span><span class=n>name</span> <span class=o>=</span> <span class=s1>&#39;path&#39;</span><span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=p>}),</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=c1>--根据文件类型来选择补全来源</span>
+</span></span><span class=line><span class=cl>    <span class=n>cmp.setup</span><span class=p>.</span><span class=n>filetype</span><span class=p>(</span><span class=s1>&#39;gitcommit&#39;</span><span class=p>,</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=n>sources</span> <span class=o>=</span> <span class=n>cmp.config</span><span class=p>.</span><span class=n>sources</span><span class=p>({</span>
+</span></span><span class=line><span class=cl>            <span class=p>{</span><span class=n>name</span> <span class=o>=</span> <span class=s1>&#39;nvim_lsp&#39;</span><span class=p>},</span>
+</span></span><span class=line><span class=cl>            <span class=p>{</span><span class=n>name</span> <span class=o>=</span> <span class=s1>&#39;vsnip&#39;</span><span class=p>},</span>
+</span></span><span class=line><span class=cl>            <span class=p>{</span><span class=n>name</span> <span class=o>=</span> <span class=s1>&#39;buffer&#39;</span><span class=p>}</span>
+</span></span><span class=line><span class=cl>        <span class=p>})</span>
+</span></span><span class=line><span class=cl>    <span class=p>}),</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=c1>-- 命令模式下输入 `/` 启用补全</span>
+</span></span><span class=line><span class=cl>    <span class=n>cmp.setup</span><span class=p>.</span><span class=n>cmdline</span><span class=p>(</span><span class=s1>&#39;/&#39;</span><span class=p>,</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=n>mapping</span> <span class=o>=</span> <span class=n>cmp.mapping</span><span class=p>.</span><span class=n>preset.cmdline</span><span class=p>(),</span>
+</span></span><span class=line><span class=cl>        <span class=n>sources</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=p>{</span> <span class=n>name</span> <span class=o>=</span> <span class=s1>&#39;buffer&#39;</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=p>}),</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=c1>-- 命令模式下输入 `:` 启用补全</span>
+</span></span><span class=line><span class=cl>    <span class=n>cmp.setup</span><span class=p>.</span><span class=n>cmdline</span><span class=p>(</span><span class=s1>&#39;:&#39;</span><span class=p>,</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=n>mapping</span> <span class=o>=</span> <span class=n>cmp.mapping</span><span class=p>.</span><span class=n>preset.cmdline</span><span class=p>(),</span>
+</span></span><span class=line><span class=cl>        <span class=n>sources</span> <span class=o>=</span> <span class=n>cmp.config</span><span class=p>.</span><span class=n>sources</span><span class=p>({</span>
+</span></span><span class=line><span class=cl>            <span class=p>{</span> <span class=n>name</span> <span class=o>=</span> <span class=s1>&#39;path&#39;</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>        <span class=p>},</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>                <span class=p>{</span> <span class=n>name</span> <span class=o>=</span> <span class=s1>&#39;cmdline&#39;</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>            <span class=p>})</span>
+</span></span><span class=line><span class=cl>    <span class=p>}),</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=c1>-- 设置补全显示的格式</span>
+</span></span><span class=line><span class=cl>    <span class=n>formatting</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=n>format</span> <span class=o>=</span> <span class=n>lspkind.cmp_format</span><span class=p>({</span>
+</span></span><span class=line><span class=cl>            <span class=n>with_text</span> <span class=o>=</span> <span class=kc>true</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>            <span class=n>maxwidth</span> <span class=o>=</span> <span class=mi>50</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>            <span class=n>before</span> <span class=o>=</span> <span class=kr>function</span><span class=p>(</span><span class=n>entry</span><span class=p>,</span> <span class=n>vim_item</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>                <span class=n>vim_item.menu</span> <span class=o>=</span> <span class=s2>&#34;[&#34;</span> <span class=o>..</span> <span class=n>string.upper</span><span class=p>(</span><span class=n>entry.source</span><span class=p>.</span><span class=n>name</span><span class=p>)</span> <span class=o>..</span> <span class=s2>&#34;]&#34;</span>
+</span></span><span class=line><span class=cl>                <span class=kr>return</span> <span class=n>vim_item</span>
+</span></span><span class=line><span class=cl>            <span class=kr>end</span>
+</span></span><span class=line><span class=cl>        <span class=p>}),</span>
+</span></span><span class=line><span class=cl>    <span class=p>},</span>
+</span></span><span class=line><span class=cl><span class=p>})</span></span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt id=hl-3-1><a class=lnlinks href=#hl-3-1> 1</a>
+</span><span class=lnt id=hl-3-2><a class=lnlinks href=#hl-3-2> 2</a>
+</span><span class=lnt id=hl-3-3><a class=lnlinks href=#hl-3-3> 3</a>
+</span><span class=lnt id=hl-3-4><a class=lnlinks href=#hl-3-4> 4</a>
+</span><span class=lnt id=hl-3-5><a class=lnlinks href=#hl-3-5> 5</a>
+</span><span class=lnt id=hl-3-6><a class=lnlinks href=#hl-3-6> 6</a>
+</span><span class=lnt id=hl-3-7><a class=lnlinks href=#hl-3-7> 7</a>
+</span><span class=lnt id=hl-3-8><a class=lnlinks href=#hl-3-8> 8</a>
+</span><span class=lnt id=hl-3-9><a class=lnlinks href=#hl-3-9> 9</a>
+</span><span class=lnt id=hl-3-10><a class=lnlinks href=#hl-3-10>10</a>
+</span><span class=lnt id=hl-3-11><a class=lnlinks href=#hl-3-11>11</a>
+</span><span class=lnt id=hl-3-12><a class=lnlinks href=#hl-3-12>12</a>
+</span><span class=lnt id=hl-3-13><a class=lnlinks href=#hl-3-13>13</a>
+</span><span class=lnt id=hl-3-14><a class=lnlinks href=#hl-3-14>14</a>
+</span><span class=lnt id=hl-3-15><a class=lnlinks href=#hl-3-15>15</a>
+</span><span class=lnt id=hl-3-16><a class=lnlinks href=#hl-3-16>16</a>
+</span><span class=lnt id=hl-3-17><a class=lnlinks href=#hl-3-17>17</a>
+</span><span class=lnt id=hl-3-18><a class=lnlinks href=#hl-3-18>18</a>
+</span><span class=lnt id=hl-3-19><a class=lnlinks href=#hl-3-19>19</a>
+</span><span class=lnt id=hl-3-20><a class=lnlinks href=#hl-3-20>20</a>
+</span><span class=lnt id=hl-3-21><a class=lnlinks href=#hl-3-21>21</a>
+</span><span class=lnt id=hl-3-22><a class=lnlinks href=#hl-3-22>22</a>
+</span><span class=lnt id=hl-3-23><a class=lnlinks href=#hl-3-23>23</a>
+</span><span class=lnt id=hl-3-24><a class=lnlinks href=#hl-3-24>24</a>
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-lua data-lang=lua><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kd>local</span> <span class=n>saga</span> <span class=o>=</span> <span class=n>require</span><span class=p>(</span><span class=s1>&#39;lspsaga&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=n>saga.init_lsp_saga</span><span class=p>()</span>
+</span></span><span class=line><span class=cl><span class=n>lsp_keybinds.set_keymap</span> <span class=o>=</span> <span class=kr>function</span> <span class=p>(</span><span class=n>bufnr</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=n>print</span><span class=p>(</span><span class=s2>&#34;set lsp keymap&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=c1>-- 跳转到声明</span>
+</span></span><span class=line><span class=cl>    <span class=n>vim.api</span><span class=p>.</span><span class=n>nvim_buf_set_keymap</span><span class=p>(</span><span class=n>bufnr</span><span class=p>,</span> <span class=s2>&#34;n&#34;</span><span class=p>,</span> <span class=s2>&#34;gd&#34;</span><span class=p>,</span> <span class=s2>&#34;&lt;cmd&gt;Lspsaga peek_definition&lt;CR&gt;&#34;</span><span class=p>,</span> <span class=p>{</span><span class=n>silent</span> <span class=o>=</span> <span class=kc>true</span><span class=p>,</span> <span class=n>noremap</span> <span class=o>=</span> <span class=kc>true</span><span class=p>})</span>
+</span></span><span class=line><span class=cl>    <span class=c1>-- 跳转到定义</span>
+</span></span><span class=line><span class=cl>    <span class=n>vim.api</span><span class=p>.</span><span class=n>nvim_buf_set_keymap</span><span class=p>(</span><span class=n>bufnr</span><span class=p>,</span> <span class=s2>&#34;n&#34;</span><span class=p>,</span> <span class=s2>&#34;gD&#34;</span><span class=p>,</span> <span class=s2>&#34;&lt;cmd&gt;lua vim.lsp.buf.definition()&lt;CR&gt;&#34;</span><span class=p>,</span> <span class=p>{</span><span class=n>silent</span> <span class=o>=</span> <span class=kc>true</span><span class=p>,</span> <span class=n>noremap</span> <span class=o>=</span> <span class=kc>true</span><span class=p>})</span>
+</span></span><span class=line><span class=cl>    <span class=c1>-- 显示注释文档</span>
+</span></span><span class=line><span class=cl>    <span class=n>vim.api</span><span class=p>.</span><span class=n>nvim_buf_set_keymap</span><span class=p>(</span><span class=n>bufnr</span><span class=p>,</span> <span class=s2>&#34;n&#34;</span><span class=p>,</span> <span class=s2>&#34;gh&#34;</span><span class=p>,</span> <span class=s2>&#34;&lt;cmd&gt;Lspsaga lsp_finder&lt;CR&gt;&#34;</span><span class=p>,</span> <span class=p>{</span><span class=n>silent</span> <span class=o>=</span> <span class=kc>true</span><span class=p>,</span> <span class=n>noremap</span> <span class=o>=</span> <span class=kc>true</span><span class=p>})</span>
+</span></span><span class=line><span class=cl>    <span class=c1>-- 跳转到实现</span>
+</span></span><span class=line><span class=cl>    <span class=n>vim.api</span><span class=p>.</span><span class=n>nvim_buf_set_keymap</span><span class=p>(</span><span class=n>bufnr</span><span class=p>,</span> <span class=s2>&#34;n&#34;</span><span class=p>,</span> <span class=s2>&#34;gi&#34;</span><span class=p>,</span> <span class=s2>&#34;&lt;cmd&gt;lua vim.lsp.buf.implementation()&lt;CR&gt;&#34;</span><span class=p>,</span> <span class=p>{</span><span class=n>silent</span> <span class=o>=</span> <span class=kc>true</span><span class=p>,</span> <span class=n>noremap</span> <span class=o>=</span> <span class=kc>true</span><span class=p>})</span>
+</span></span><span class=line><span class=cl>    <span class=c1>-- 跳转到引用位置</span>
+</span></span><span class=line><span class=cl>    <span class=n>vim.api</span><span class=p>.</span><span class=n>nvim_buf_set_keymap</span><span class=p>(</span><span class=n>bufnr</span><span class=p>,</span> <span class=s2>&#34;n&#34;</span><span class=p>,</span> <span class=s2>&#34;gr&#34;</span><span class=p>,</span> <span class=s2>&#34;&lt;cmd&gt;Lspsaga rename&lt;CR&gt;&#34;</span><span class=p>,</span> <span class=p>{</span><span class=n>silent</span> <span class=o>=</span> <span class=kc>true</span><span class=p>,</span> <span class=n>noremap</span> <span class=o>=</span> <span class=kc>true</span><span class=p>})</span>
+</span></span><span class=line><span class=cl>    <span class=c1>-- 以浮窗形式显示错误</span>
+</span></span><span class=line><span class=cl>    <span class=n>vim.api</span><span class=p>.</span><span class=n>nvim_buf_set_keymap</span><span class=p>(</span><span class=n>bufnr</span><span class=p>,</span> <span class=s2>&#34;n&#34;</span><span class=p>,</span> <span class=s2>&#34;go&#34;</span><span class=p>,</span> <span class=s2>&#34;&lt;cmd&gt;lua vim.diagnostic.open_float()&lt;CR&gt;&#34;</span><span class=p>,</span> <span class=p>{</span><span class=n>silent</span> <span class=o>=</span> <span class=kc>true</span><span class=p>,</span> <span class=n>noremap</span> <span class=o>=</span> <span class=kc>true</span><span class=p>})</span>
+</span></span><span class=line><span class=cl>    <span class=n>vim.api</span><span class=p>.</span><span class=n>nvim_buf_set_keymap</span><span class=p>(</span><span class=n>bufnr</span><span class=p>,</span> <span class=s2>&#34;n&#34;</span><span class=p>,</span> <span class=s2>&#34;gp&#34;</span><span class=p>,</span> <span class=s2>&#34;&lt;cmd&gt;lua vim.diagnostic.goto_prev()&lt;CR&gt;&#34;</span><span class=p>,</span> <span class=p>{</span><span class=n>silent</span> <span class=o>=</span> <span class=kc>true</span><span class=p>,</span> <span class=n>noremap</span> <span class=o>=</span> <span class=kc>true</span><span class=p>})</span>
+</span></span><span class=line><span class=cl>    <span class=n>vim.api</span><span class=p>.</span><span class=n>nvim_buf_set_keymap</span><span class=p>(</span><span class=n>bufnr</span><span class=p>,</span> <span class=s2>&#34;n&#34;</span><span class=p>,</span> <span class=s2>&#34;gn&#34;</span><span class=p>,</span> <span class=s2>&#34;&lt;cmd&gt;lua vim.diagnostic.goto_next()&lt;CR&gt;&#34;</span><span class=p>,</span> <span class=p>{</span><span class=n>silent</span> <span class=o>=</span> <span class=kc>true</span><span class=p>,</span> <span class=n>noremap</span> <span class=o>=</span> <span class=kc>true</span><span class=p>})</span>
+</span></span><span class=line><span class=cl>    <span class=n>vim.api</span><span class=p>.</span><span class=n>nvim_buf_set_keymap</span><span class=p>(</span><span class=n>bufnr</span><span class=p>,</span> <span class=s2>&#34;n&#34;</span><span class=p>,</span> <span class=s2>&#34;&lt;leader&gt;cd&#34;</span><span class=p>,</span> <span class=s2>&#34;&lt;cmd&gt;Lspsaga show_cursor_diagnostics&lt;CR&gt;&#34;</span><span class=p>,</span> <span class=p>{</span><span class=n>silent</span> <span class=o>=</span> <span class=kc>true</span><span class=p>,</span> <span class=n>noremap</span> <span class=o>=</span> <span class=kc>true</span><span class=p>})</span>
+</span></span><span class=line><span class=cl>    <span class=n>vim.api</span><span class=p>.</span><span class=n>nvim_buf_set_keymap</span><span class=p>(</span><span class=n>bufnr</span><span class=p>,</span> <span class=s2>&#34;n&#34;</span><span class=p>,</span> <span class=s2>&#34;&lt;leader&gt;cd&#34;</span><span class=p>,</span> <span class=s2>&#34;&lt;cmd&gt;Lspsaga show_line_diagnostics&lt;CR&gt;&#34;</span><span class=p>,</span> <span class=p>{</span><span class=n>silent</span> <span class=o>=</span> <span class=kc>true</span><span class=p>,</span> <span class=n>noremap</span> <span class=o>=</span> <span class=kc>true</span><span class=p>})</span>
+</span></span><span class=line><span class=cl>    <span class=n>vim.api</span><span class=p>.</span><span class=n>nvim_buf_set_keymap</span><span class=p>(</span><span class=n>bufnr</span><span class=p>,</span> <span class=s2>&#34;n&#34;</span><span class=p>,</span> <span class=s2>&#34;&lt;leader&gt;ca&#34;</span><span class=p>,</span> <span class=s2>&#34;&lt;cmd&gt;Lspsaga code_action&lt;CR&gt;&#34;</span><span class=p>,</span> <span class=p>{</span><span class=n>silent</span> <span class=o>=</span> <span class=kc>true</span><span class=p>,</span> <span class=n>noremap</span> <span class=o>=</span> <span class=kc>true</span><span class=p>})</span>
+</span></span><span class=line><span class=cl>    <span class=n>vim.api</span><span class=p>.</span><span class=n>nvim_buf_set_keymap</span><span class=p>(</span><span class=n>bufnr</span><span class=p>,</span> <span class=s2>&#34;v&#34;</span><span class=p>,</span> <span class=s2>&#34;&lt;leader&gt;ca&#34;</span><span class=p>,</span> <span class=s2>&#34;&lt;cmd&gt;Lspsaga code_action&lt;CR&gt;&#34;</span><span class=p>,</span> <span class=p>{</span><span class=n>silent</span> <span class=o>=</span> <span class=kc>true</span><span class=p>,</span> <span class=n>noremap</span> <span class=o>=</span> <span class=kc>true</span><span class=p>})</span>
+</span></span><span class=line><span class=cl><span class=kr>end</span></span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt id=hl-4-1><a class=lnlinks href=#hl-4-1>1</a>
+</span><span class=lnt id=hl-4-2><a class=lnlinks href=#hl-4-2>2</a>
+</span><span class=lnt id=hl-4-3><a class=lnlinks href=#hl-4-3>3</a>
+</span><span class=lnt id=hl-4-4><a class=lnlinks href=#hl-4-4>4</a>
+</span><span class=lnt id=hl-4-5><a class=lnlinks href=#hl-4-5>5</a>
+</span><span class=lnt id=hl-4-6><a class=lnlinks href=#hl-4-6>6</a>
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-lua data-lang=lua><span class=line><span class=cl><span class=c1>-- 配置主题颜色模式为 </span>
+</span></span><span class=line><span class=cl><span class=n>vim.g</span><span class=p>.</span><span class=n>tokyonight_style</span> <span class=o>=</span> <span class=s2>&#34;storm&#34;</span>
+</span></span><span class=line><span class=cl><span class=c1>-- 允许neovim中的终端使用该主题配色 </span>
+</span></span><span class=line><span class=cl><span class=n>vim.g</span><span class=p>.</span><span class=n>tokyonight_terminal_colors</span> <span class=o>=</span> <span class=kc>true</span>
+</span></span><span class=line><span class=cl><span class=c1>-- 注释使用斜体 </span>
+</span></span><span class=line><span class=cl><span class=n>vim.g</span><span class=p>.</span><span class=n>tokyonight_italic_comments</span> <span class=o>=</span> <span class=kc>true</span></span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt id=hl-5-1><a class=lnlinks href=#hl-5-1> 1</a>
+</span><span class=lnt id=hl-5-2><a class=lnlinks href=#hl-5-2> 2</a>
+</span><span class=lnt id=hl-5-3><a class=lnlinks href=#hl-5-3> 3</a>
+</span><span class=lnt id=hl-5-4><a class=lnlinks href=#hl-5-4> 4</a>
+</span><span class=lnt id=hl-5-5><a class=lnlinks href=#hl-5-5> 5</a>
+</span><span class=lnt id=hl-5-6><a class=lnlinks href=#hl-5-6> 6</a>
+</span><span class=lnt id=hl-5-7><a class=lnlinks href=#hl-5-7> 7</a>
+</span><span class=lnt id=hl-5-8><a class=lnlinks href=#hl-5-8> 8</a>
+</span><span class=lnt id=hl-5-9><a class=lnlinks href=#hl-5-9> 9</a>
+</span><span class=lnt id=hl-5-10><a class=lnlinks href=#hl-5-10>10</a>
+</span><span class=lnt id=hl-5-11><a class=lnlinks href=#hl-5-11>11</a>
+</span><span class=lnt id=hl-5-12><a class=lnlinks href=#hl-5-12>12</a>
+</span><span class=lnt id=hl-5-13><a class=lnlinks href=#hl-5-13>13</a>
+</span><span class=lnt id=hl-5-14><a class=lnlinks href=#hl-5-14>14</a>
+</span><span class=lnt id=hl-5-15><a class=lnlinks href=#hl-5-15>15</a>
+</span><span class=lnt id=hl-5-16><a class=lnlinks href=#hl-5-16>16</a>
+</span><span class=lnt id=hl-5-17><a class=lnlinks href=#hl-5-17>17</a>
+</span><span class=lnt id=hl-5-18><a class=lnlinks href=#hl-5-18>18</a>
+</span><span class=lnt id=hl-5-19><a class=lnlinks href=#hl-5-19>19</a>
+</span><span class=lnt id=hl-5-20><a class=lnlinks href=#hl-5-20>20</a>
+</span><span class=lnt id=hl-5-21><a class=lnlinks href=#hl-5-21>21</a>
+</span><span class=lnt id=hl-5-22><a class=lnlinks href=#hl-5-22>22</a>
+</span><span class=lnt id=hl-5-23><a class=lnlinks href=#hl-5-23>23</a>
+</span><span class=lnt id=hl-5-24><a class=lnlinks href=#hl-5-24>24</a>
+</span><span class=lnt id=hl-5-25><a class=lnlinks href=#hl-5-25>25</a>
+</span><span class=lnt id=hl-5-26><a class=lnlinks href=#hl-5-26>26</a>
+</span><span class=lnt id=hl-5-27><a class=lnlinks href=#hl-5-27>27</a>
+</span><span class=lnt id=hl-5-28><a class=lnlinks href=#hl-5-28>28</a>
+</span><span class=lnt id=hl-5-29><a class=lnlinks href=#hl-5-29>29</a>
+</span><span class=lnt id=hl-5-30><a class=lnlinks href=#hl-5-30>30</a>
+</span><span class=lnt id=hl-5-31><a class=lnlinks href=#hl-5-31>31</a>
+</span><span class=lnt id=hl-5-32><a class=lnlinks href=#hl-5-32>32</a>
+</span><span class=lnt id=hl-5-33><a class=lnlinks href=#hl-5-33>33</a>
+</span><span class=lnt id=hl-5-34><a class=lnlinks href=#hl-5-34>34</a>
+</span><span class=lnt id=hl-5-35><a class=lnlinks href=#hl-5-35>35</a>
+</span><span class=lnt id=hl-5-36><a class=lnlinks href=#hl-5-36>36</a>
+</span><span class=lnt id=hl-5-37><a class=lnlinks href=#hl-5-37>37</a>
+</span><span class=lnt id=hl-5-38><a class=lnlinks href=#hl-5-38>38</a>
+</span><span class=lnt id=hl-5-39><a class=lnlinks href=#hl-5-39>39</a>
+</span><span class=lnt id=hl-5-40><a class=lnlinks href=#hl-5-40>40</a>
+</span><span class=lnt id=hl-5-41><a class=lnlinks href=#hl-5-41>41</a>
+</span><span class=lnt id=hl-5-42><a class=lnlinks href=#hl-5-42>42</a>
+</span><span class=lnt id=hl-5-43><a class=lnlinks href=#hl-5-43>43</a>
+</span><span class=lnt id=hl-5-44><a class=lnlinks href=#hl-5-44>44</a>
+</span><span class=lnt id=hl-5-45><a class=lnlinks href=#hl-5-45>45</a>
+</span><span class=lnt id=hl-5-46><a class=lnlinks href=#hl-5-46>46</a>
+</span><span class=lnt id=hl-5-47><a class=lnlinks href=#hl-5-47>47</a>
+</span><span class=lnt id=hl-5-48><a class=lnlinks href=#hl-5-48>48</a>
+</span><span class=lnt id=hl-5-49><a class=lnlinks href=#hl-5-49>49</a>
+</span><span class=lnt id=hl-5-50><a class=lnlinks href=#hl-5-50>50</a>
+</span><span class=lnt id=hl-5-51><a class=lnlinks href=#hl-5-51>51</a>
+</span><span class=lnt id=hl-5-52><a class=lnlinks href=#hl-5-52>52</a>
+</span><span class=lnt id=hl-5-53><a class=lnlinks href=#hl-5-53>53</a>
+</span><span class=lnt id=hl-5-54><a class=lnlinks href=#hl-5-54>54</a>
+</span><span class=lnt id=hl-5-55><a class=lnlinks href=#hl-5-55>55</a>
+</span><span class=lnt id=hl-5-56><a class=lnlinks href=#hl-5-56>56</a>
+</span><span class=lnt id=hl-5-57><a class=lnlinks href=#hl-5-57>57</a>
+</span><span class=lnt id=hl-5-58><a class=lnlinks href=#hl-5-58>58</a>
+</span><span class=lnt id=hl-5-59><a class=lnlinks href=#hl-5-59>59</a>
+</span><span class=lnt id=hl-5-60><a class=lnlinks href=#hl-5-60>60</a>
+</span><span class=lnt id=hl-5-61><a class=lnlinks href=#hl-5-61>61</a>
+</span><span class=lnt id=hl-5-62><a class=lnlinks href=#hl-5-62>62</a>
+</span><span class=lnt id=hl-5-63><a class=lnlinks href=#hl-5-63>63</a>
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-lua data-lang=lua><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1>-- :h mason-default-settings</span>
+</span></span><span class=line><span class=cl><span class=c1>-- ~/.local/share/nvim/mason</span>
+</span></span><span class=line><span class=cl><span class=c1>--</span>
+</span></span><span class=line><span class=cl><span class=kd>local</span> <span class=n>servers</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>	<span class=n>lua_ls</span> <span class=o>=</span> <span class=n>require</span> <span class=s2>&#34;lsp.lua&#34;</span><span class=p>,</span> <span class=c1>-- /lua/lsp/lua.lua</span>
+</span></span><span class=line><span class=cl>	<span class=n>ltex</span> <span class=o>=</span> <span class=n>require</span> <span class=s2>&#34;lsp.ltex&#34;</span><span class=p>,</span> <span class=c1>-- /lua/lsp/ltex.lua</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=n>require</span><span class=p>(</span><span class=s2>&#34;mason&#34;</span><span class=p>).</span><span class=n>setup</span><span class=p>({</span>
+</span></span><span class=line><span class=cl>	<span class=n>ui</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>		<span class=n>icons</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>			<span class=n>package_installed</span> <span class=o>=</span> <span class=s2>&#34;✓&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>			<span class=n>package_pending</span> <span class=o>=</span> <span class=s2>&#34;➜&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>			<span class=n>package_uninstalled</span> <span class=o>=</span> <span class=s2>&#34;✗&#34;</span>
+</span></span><span class=line><span class=cl>		<span class=p>}</span>
+</span></span><span class=line><span class=cl>	<span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>})</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1>-- 添加安装的插件,使用Mason命令查询插件名称</span>
+</span></span><span class=line><span class=cl><span class=n>require</span><span class=p>(</span><span class=s2>&#34;mason-lspconfig&#34;</span><span class=p>).</span><span class=n>setup</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>	<span class=n>ensure_installed</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>		<span class=s2>&#34;lua_ls&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>		<span class=s2>&#34;rust_analyzer&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>		<span class=s2>&#34;ltex&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;pyright&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;vimls&#34;</span>
+</span></span><span class=line><span class=cl>	<span class=p>},</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kd>local</span> <span class=n>lspconfig</span> <span class=o>=</span> <span class=n>require</span><span class=p>(</span><span class=s1>&#39;lspconfig&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=n>require</span><span class=p>(</span><span class=s2>&#34;mason-lspconfig&#34;</span><span class=p>).</span><span class=n>setup_handlers</span><span class=p>({</span>
+</span></span><span class=line><span class=cl>	<span class=kr>function</span> <span class=p>(</span><span class=n>server_name</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>		<span class=n>require</span><span class=p>(</span><span class=s2>&#34;lspconfig&#34;</span><span class=p>)[</span><span class=n>server_name</span><span class=p>].</span><span class=n>setup</span><span class=p>{}</span>
+</span></span><span class=line><span class=cl>	<span class=kr>end</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>	<span class=c1>-- Next, you can provide targeted overrides for specific servers.</span>
+</span></span><span class=line><span class=cl>	<span class=c1>-- set lua_ls</span>
+</span></span><span class=line><span class=cl>	<span class=p>[</span><span class=s2>&#34;lua_ls&#34;</span><span class=p>]</span> <span class=o>=</span> <span class=kr>function</span> <span class=p>()</span>
+</span></span><span class=line><span class=cl>		<span class=n>lspconfig.lua_ls</span><span class=p>.</span><span class=n>setup</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>			<span class=n>settings</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>				<span class=n>Lua</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>					<span class=n>diagnostics</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>						<span class=n>globals</span> <span class=o>=</span> <span class=p>{</span> <span class=s2>&#34;vim&#34;</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>					<span class=p>}</span>
+</span></span><span class=line><span class=cl>				<span class=p>}</span>
+</span></span><span class=line><span class=cl>			<span class=p>}</span>
+</span></span><span class=line><span class=cl>		<span class=p>}</span>
+</span></span><span class=line><span class=cl>	<span class=kr>end</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>	<span class=c1>-- set clangd</span>
+</span></span><span class=line><span class=cl>	<span class=p>[</span><span class=s2>&#34;clangd&#34;</span><span class=p>]</span> <span class=o>=</span> <span class=kr>function</span> <span class=p>()</span>
+</span></span><span class=line><span class=cl>		<span class=n>lspconfig.clangd</span><span class=p>.</span><span class=n>setup</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>			<span class=n>cmd</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>				<span class=s2>&#34;clangd&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>				<span class=s2>&#34;--header-insertion=never&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>				<span class=s2>&#34;--query-driver=/opt/homebrew/opt/llvm/bin/clang&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>				<span class=s2>&#34;--all-scopes-completion&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>				<span class=s2>&#34;--completion-style=detailed&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>			<span class=p>}</span>
+</span></span><span class=line><span class=cl>		<span class=p>}</span>
+</span></span><span class=line><span class=cl>	<span class=kr>end</span>
+</span></span><span class=line><span class=cl><span class=p>})</span></span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt id=hl-6-1><a class=lnlinks href=#hl-6-1> 1</a>
+</span><span class=lnt id=hl-6-2><a class=lnlinks href=#hl-6-2> 2</a>
+</span><span class=lnt id=hl-6-3><a class=lnlinks href=#hl-6-3> 3</a>
+</span><span class=lnt id=hl-6-4><a class=lnlinks href=#hl-6-4> 4</a>
+</span><span class=lnt id=hl-6-5><a class=lnlinks href=#hl-6-5> 5</a>
+</span><span class=lnt id=hl-6-6><a class=lnlinks href=#hl-6-6> 6</a>
+</span><span class=lnt id=hl-6-7><a class=lnlinks href=#hl-6-7> 7</a>
+</span><span class=lnt id=hl-6-8><a class=lnlinks href=#hl-6-8> 8</a>
+</span><span class=lnt id=hl-6-9><a class=lnlinks href=#hl-6-9> 9</a>
+</span><span class=lnt id=hl-6-10><a class=lnlinks href=#hl-6-10>10</a>
+</span><span class=lnt id=hl-6-11><a class=lnlinks href=#hl-6-11>11</a>
+</span><span class=lnt id=hl-6-12><a class=lnlinks href=#hl-6-12>12</a>
+</span><span class=lnt id=hl-6-13><a class=lnlinks href=#hl-6-13>13</a>
+</span><span class=lnt id=hl-6-14><a class=lnlinks href=#hl-6-14>14</a>
+</span><span class=lnt id=hl-6-15><a class=lnlinks href=#hl-6-15>15</a>
+</span><span class=lnt id=hl-6-16><a class=lnlinks href=#hl-6-16>16</a>
+</span><span class=lnt id=hl-6-17><a class=lnlinks href=#hl-6-17>17</a>
+</span><span class=lnt id=hl-6-18><a class=lnlinks href=#hl-6-18>18</a>
+</span><span class=lnt id=hl-6-19><a class=lnlinks href=#hl-6-19>19</a>
+</span><span class=lnt id=hl-6-20><a class=lnlinks href=#hl-6-20>20</a>
+</span><span class=lnt id=hl-6-21><a class=lnlinks href=#hl-6-21>21</a>
+</span><span class=lnt id=hl-6-22><a class=lnlinks href=#hl-6-22>22</a>
+</span><span class=lnt id=hl-6-23><a class=lnlinks href=#hl-6-23>23</a>
+</span><span class=lnt id=hl-6-24><a class=lnlinks href=#hl-6-24>24</a>
+</span><span class=lnt id=hl-6-25><a class=lnlinks href=#hl-6-25>25</a>
+</span><span class=lnt id=hl-6-26><a class=lnlinks href=#hl-6-26>26</a>
+</span><span class=lnt id=hl-6-27><a class=lnlinks href=#hl-6-27>27</a>
+</span><span class=lnt id=hl-6-28><a class=lnlinks href=#hl-6-28>28</a>
+</span><span class=lnt id=hl-6-29><a class=lnlinks href=#hl-6-29>29</a>
+</span><span class=lnt id=hl-6-30><a class=lnlinks href=#hl-6-30>30</a>
+</span><span class=lnt id=hl-6-31><a class=lnlinks href=#hl-6-31>31</a>
+</span><span class=lnt id=hl-6-32><a class=lnlinks href=#hl-6-32>32</a>
+</span><span class=lnt id=hl-6-33><a class=lnlinks href=#hl-6-33>33</a>
+</span><span class=lnt id=hl-6-34><a class=lnlinks href=#hl-6-34>34</a>
+</span><span class=lnt id=hl-6-35><a class=lnlinks href=#hl-6-35>35</a>
+</span><span class=lnt id=hl-6-36><a class=lnlinks href=#hl-6-36>36</a>
+</span><span class=lnt id=hl-6-37><a class=lnlinks href=#hl-6-37>37</a>
+</span><span class=lnt id=hl-6-38><a class=lnlinks href=#hl-6-38>38</a>
+</span><span class=lnt id=hl-6-39><a class=lnlinks href=#hl-6-39>39</a>
+</span><span class=lnt id=hl-6-40><a class=lnlinks href=#hl-6-40>40</a>
+</span><span class=lnt id=hl-6-41><a class=lnlinks href=#hl-6-41>41</a>
+</span><span class=lnt id=hl-6-42><a class=lnlinks href=#hl-6-42>42</a>
+</span><span class=lnt id=hl-6-43><a class=lnlinks href=#hl-6-43>43</a>
+</span><span class=lnt id=hl-6-44><a class=lnlinks href=#hl-6-44>44</a>
+</span><span class=lnt id=hl-6-45><a class=lnlinks href=#hl-6-45>45</a>
+</span><span class=lnt id=hl-6-46><a class=lnlinks href=#hl-6-46>46</a>
+</span><span class=lnt id=hl-6-47><a class=lnlinks href=#hl-6-47>47</a>
+</span><span class=lnt id=hl-6-48><a class=lnlinks href=#hl-6-48>48</a>
+</span><span class=lnt id=hl-6-49><a class=lnlinks href=#hl-6-49>49</a>
+</span><span class=lnt id=hl-6-50><a class=lnlinks href=#hl-6-50>50</a>
+</span><span class=lnt id=hl-6-51><a class=lnlinks href=#hl-6-51>51</a>
+</span><span class=lnt id=hl-6-52><a class=lnlinks href=#hl-6-52>52</a>
+</span><span class=lnt id=hl-6-53><a class=lnlinks href=#hl-6-53>53</a>
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-lua data-lang=lua><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1>-- 设置文件编码格式为 utf-8</span>
+</span></span><span class=line><span class=cl><span class=n>vim.g</span><span class=p>.</span><span class=n>encoding</span> <span class=o>=</span> <span class=s2>&#34;utf-8&#34;</span>
+</span></span><span class=line><span class=cl><span class=c1>-- 设置终端编码格式为 utf-8</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>termencoding</span> <span class=o>=</span> <span class=s2>&#34;utf-8&#34;</span>
+</span></span><span class=line><span class=cl><span class=c1>-- 开启语法高亮</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>syntax</span> <span class=o>=</span> <span class=s2>&#34;enable&#34;</span>
+</span></span><span class=line><span class=cl><span class=c1>-- 显示相对行号</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>relativenumber</span> <span class=o>=</span> <span class=kc>true</span>
+</span></span><span class=line><span class=cl><span class=c1>-- 显示行号</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>number</span> <span class=o>=</span> <span class=kc>true</span>
+</span></span><span class=line><span class=cl><span class=c1>-- 高亮所在行</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>cursorline</span> <span class=o>=</span> <span class=kc>true</span>
+</span></span><span class=line><span class=cl><span class=c1>-- 自动换行</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>wrap</span> <span class=o>=</span> <span class=kc>true</span>
+</span></span><span class=line><span class=cl><span class=c1>-- 显示光标位置</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>ruler</span> <span class=o>=</span> <span class=kc>true</span>
+</span></span><span class=line><span class=cl><span class=c1>-- 边输入边搜索</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>incsearch</span> <span class=o>=</span> <span class=kc>true</span>
+</span></span><span class=line><span class=cl><span class=c1>-- 开启搜索匹配高亮</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>hlsearch</span> <span class=o>=</span> <span class=kc>true</span>
+</span></span><span class=line><span class=cl><span class=c1>-- 搜索时自行判断是否需要忽略大小写</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>smartcase</span> <span class=o>=</span> <span class=kc>true</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1>-- tab键转换为 4 个空格</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>tabstop</span> <span class=o>=</span> <span class=mi>4</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>softtabstop</span> <span class=o>=</span> <span class=mi>4</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>shiftwidth</span> <span class=o>=</span> <span class=mi>4</span>
+</span></span><span class=line><span class=cl><span class=c1>-- 新行对齐当前行，tab转换为空格</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>expandtab</span> <span class=o>=</span> <span class=kc>true</span>
+</span></span><span class=line><span class=cl><span class=n>vim.bo</span><span class=p>.</span><span class=n>expandtab</span> <span class=o>=</span> <span class=kc>true</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>autoindent</span> <span class=o>=</span> <span class=kc>true</span>
+</span></span><span class=line><span class=cl><span class=n>vim.bo</span><span class=p>.</span><span class=n>autoindent</span> <span class=o>=</span> <span class=kc>true</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>smartindent</span> <span class=o>=</span> <span class=kc>true</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1>-- &lt;&lt; &gt;&gt; 缩进时移动的长度</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>shiftwidth</span> <span class=o>=</span> <span class=mi>4</span>
+</span></span><span class=line><span class=cl><span class=n>vim.bo</span><span class=p>.</span><span class=n>shiftwidth</span> <span class=o>=</span> <span class=mi>4</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1>-- 使用jk移动光标时，上下方保留8行</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>scrolloff</span> <span class=o>=</span> <span class=mi>8</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>sidescrolloff</span> <span class=o>=</span> <span class=mi>8</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1>-- 设置自动折叠</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>smartindent</span> <span class=o>=</span> <span class=kc>true</span>
+</span></span><span class=line><span class=cl><span class=c1>-- 历史命令最多保存1000条</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>history</span> <span class=o>=</span> <span class=mi>1000</span>
+</span></span><span class=line><span class=cl><span class=c1>-- 显示空白字符</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>list</span> <span class=o>=</span> <span class=kc>true</span>
+</span></span><span class=line><span class=cl><span class=c1>-- 样式</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>background</span> <span class=o>=</span> <span class=s2>&#34;dark&#34;</span>
+</span></span><span class=line><span class=cl><span class=n>vim.o</span><span class=p>.</span><span class=n>termguicolors</span> <span class=o>=</span> <span class=kc>true</span>
+</span></span><span class=line><span class=cl><span class=n>vim.opt</span><span class=p>.</span><span class=n>termguicolors</span> <span class=o>=</span> <span class=kc>true</span></span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt id=hl-7-1><a class=lnlinks href=#hl-7-1> 1</a>
+</span><span class=lnt id=hl-7-2><a class=lnlinks href=#hl-7-2> 2</a>
+</span><span class=lnt id=hl-7-3><a class=lnlinks href=#hl-7-3> 3</a>
+</span><span class=lnt id=hl-7-4><a class=lnlinks href=#hl-7-4> 4</a>
+</span><span class=lnt id=hl-7-5><a class=lnlinks href=#hl-7-5> 5</a>
+</span><span class=lnt id=hl-7-6><a class=lnlinks href=#hl-7-6> 6</a>
+</span><span class=lnt id=hl-7-7><a class=lnlinks href=#hl-7-7> 7</a>
+</span><span class=lnt id=hl-7-8><a class=lnlinks href=#hl-7-8> 8</a>
+</span><span class=lnt id=hl-7-9><a class=lnlinks href=#hl-7-9> 9</a>
+</span><span class=lnt id=hl-7-10><a class=lnlinks href=#hl-7-10>10</a>
+</span><span class=lnt id=hl-7-11><a class=lnlinks href=#hl-7-11>11</a>
+</span><span class=lnt id=hl-7-12><a class=lnlinks href=#hl-7-12>12</a>
+</span><span class=lnt id=hl-7-13><a class=lnlinks href=#hl-7-13>13</a>
+</span><span class=lnt id=hl-7-14><a class=lnlinks href=#hl-7-14>14</a>
+</span><span class=lnt id=hl-7-15><a class=lnlinks href=#hl-7-15>15</a>
+</span><span class=lnt id=hl-7-16><a class=lnlinks href=#hl-7-16>16</a>
+</span><span class=lnt id=hl-7-17><a class=lnlinks href=#hl-7-17>17</a>
+</span><span class=lnt id=hl-7-18><a class=lnlinks href=#hl-7-18>18</a>
+</span><span class=lnt id=hl-7-19><a class=lnlinks href=#hl-7-19>19</a>
+</span><span class=lnt id=hl-7-20><a class=lnlinks href=#hl-7-20>20</a>
+</span><span class=lnt id=hl-7-21><a class=lnlinks href=#hl-7-21>21</a>
+</span><span class=lnt id=hl-7-22><a class=lnlinks href=#hl-7-22>22</a>
+</span><span class=lnt id=hl-7-23><a class=lnlinks href=#hl-7-23>23</a>
+</span><span class=lnt id=hl-7-24><a class=lnlinks href=#hl-7-24>24</a>
+</span><span class=lnt id=hl-7-25><a class=lnlinks href=#hl-7-25>25</a>
+</span><span class=lnt id=hl-7-26><a class=lnlinks href=#hl-7-26>26</a>
+</span><span class=lnt id=hl-7-27><a class=lnlinks href=#hl-7-27>27</a>
+</span><span class=lnt id=hl-7-28><a class=lnlinks href=#hl-7-28>28</a>
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-lua data-lang=lua><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kd>local</span> <span class=n>runtime_path</span> <span class=o>=</span> <span class=n>vim.split</span><span class=p>(</span><span class=n>package.path</span><span class=p>,</span> <span class=s1>&#39;;&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=n>table.insert</span><span class=p>(</span><span class=n>runtime_path</span><span class=p>,</span> <span class=s2>&#34;lua/?.lua&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=n>table.insert</span><span class=p>(</span><span class=n>runtime_path</span><span class=p>,</span> <span class=s2>&#34;lua/?/init.lua&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=kr>return</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=n>settings</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=n>Lua</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=n>runtime</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=c1>-- Tell the language server which version of Lua you&#39;re using (most likely LuaJIT in the case of Neovim)</span>
+</span></span><span class=line><span class=cl>        <span class=n>version</span> <span class=o>=</span> <span class=s1>&#39;LuaJIT&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=c1>-- Setup your lua path</span>
+</span></span><span class=line><span class=cl>        <span class=n>path</span> <span class=o>=</span> <span class=n>runtime_path</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>      <span class=p>},</span>
+</span></span><span class=line><span class=cl>      <span class=n>diagnostics</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=c1>-- Get the language server to recognize the `vim` global</span>
+</span></span><span class=line><span class=cl>        <span class=n>globals</span> <span class=o>=</span> <span class=p>{</span><span class=s1>&#39;vim&#39;</span><span class=p>},</span>
+</span></span><span class=line><span class=cl>      <span class=p>},</span>
+</span></span><span class=line><span class=cl>      <span class=n>workspace</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=c1>-- Make the server aware of Neovim runtime files</span>
+</span></span><span class=line><span class=cl>        <span class=n>library</span> <span class=o>=</span> <span class=n>vim.api</span><span class=p>.</span><span class=n>nvim_get_runtime_file</span><span class=p>(</span><span class=s2>&#34;&#34;</span><span class=p>,</span> <span class=kc>true</span><span class=p>),</span>
+</span></span><span class=line><span class=cl>      <span class=p>},</span>
+</span></span><span class=line><span class=cl>      <span class=c1>-- Do not send telemetry data containing a randomized but unique identifier</span>
+</span></span><span class=line><span class=cl>      <span class=n>telemetry</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=n>enable</span> <span class=o>=</span> <span class=kc>false</span>
+</span></span><span class=line><span class=cl>      <span class=p>},</span>
+</span></span><span class=line><span class=cl>    <span class=p>},</span>
+</span></span><span class=line><span class=cl>  <span class=p>},</span>
+</span></span><span class=line><span class=cl><span class=p>}</span></span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt id=hl-8-1><a class=lnlinks href=#hl-8-1> 1</a>
+</span><span class=lnt id=hl-8-2><a class=lnlinks href=#hl-8-2> 2</a>
+</span><span class=lnt id=hl-8-3><a class=lnlinks href=#hl-8-3> 3</a>
+</span><span class=lnt id=hl-8-4><a class=lnlinks href=#hl-8-4> 4</a>
+</span><span class=lnt id=hl-8-5><a class=lnlinks href=#hl-8-5> 5</a>
+</span><span class=lnt id=hl-8-6><a class=lnlinks href=#hl-8-6> 6</a>
+</span><span class=lnt id=hl-8-7><a class=lnlinks href=#hl-8-7> 7</a>
+</span><span class=lnt id=hl-8-8><a class=lnlinks href=#hl-8-8> 8</a>
+</span><span class=lnt id=hl-8-9><a class=lnlinks href=#hl-8-9> 9</a>
+</span><span class=lnt id=hl-8-10><a class=lnlinks href=#hl-8-10>10</a>
+</span><span class=lnt id=hl-8-11><a class=lnlinks href=#hl-8-11>11</a>
+</span><span class=lnt id=hl-8-12><a class=lnlinks href=#hl-8-12>12</a>
+</span><span class=lnt id=hl-8-13><a class=lnlinks href=#hl-8-13>13</a>
+</span><span class=lnt id=hl-8-14><a class=lnlinks href=#hl-8-14>14</a>
+</span><span class=lnt id=hl-8-15><a class=lnlinks href=#hl-8-15>15</a>
+</span><span class=lnt id=hl-8-16><a class=lnlinks href=#hl-8-16>16</a>
+</span><span class=lnt id=hl-8-17><a class=lnlinks href=#hl-8-17>17</a>
+</span><span class=lnt id=hl-8-18><a class=lnlinks href=#hl-8-18>18</a>
+</span><span class=lnt id=hl-8-19><a class=lnlinks href=#hl-8-19>19</a>
+</span><span class=lnt id=hl-8-20><a class=lnlinks href=#hl-8-20>20</a>
+</span><span class=lnt id=hl-8-21><a class=lnlinks href=#hl-8-21>21</a>
+</span><span class=lnt id=hl-8-22><a class=lnlinks href=#hl-8-22>22</a>
+</span><span class=lnt id=hl-8-23><a class=lnlinks href=#hl-8-23>23</a>
+</span><span class=lnt id=hl-8-24><a class=lnlinks href=#hl-8-24>24</a>
+</span><span class=lnt id=hl-8-25><a class=lnlinks href=#hl-8-25>25</a>
+</span><span class=lnt id=hl-8-26><a class=lnlinks href=#hl-8-26>26</a>
+</span><span class=lnt id=hl-8-27><a class=lnlinks href=#hl-8-27>27</a>
+</span><span class=lnt id=hl-8-28><a class=lnlinks href=#hl-8-28>28</a>
+</span><span class=lnt id=hl-8-29><a class=lnlinks href=#hl-8-29>29</a>
+</span><span class=lnt id=hl-8-30><a class=lnlinks href=#hl-8-30>30</a>
+</span><span class=lnt id=hl-8-31><a class=lnlinks href=#hl-8-31>31</a>
+</span><span class=lnt id=hl-8-32><a class=lnlinks href=#hl-8-32>32</a>
+</span><span class=lnt id=hl-8-33><a class=lnlinks href=#hl-8-33>33</a>
+</span><span class=lnt id=hl-8-34><a class=lnlinks href=#hl-8-34>34</a>
+</span><span class=lnt id=hl-8-35><a class=lnlinks href=#hl-8-35>35</a>
+</span><span class=lnt id=hl-8-36><a class=lnlinks href=#hl-8-36>36</a>
+</span><span class=lnt id=hl-8-37><a class=lnlinks href=#hl-8-37>37</a>
+</span><span class=lnt id=hl-8-38><a class=lnlinks href=#hl-8-38>38</a>
+</span><span class=lnt id=hl-8-39><a class=lnlinks href=#hl-8-39>39</a>
+</span><span class=lnt id=hl-8-40><a class=lnlinks href=#hl-8-40>40</a>
+</span><span class=lnt id=hl-8-41><a class=lnlinks href=#hl-8-41>41</a>
+</span><span class=lnt id=hl-8-42><a class=lnlinks href=#hl-8-42>42</a>
+</span><span class=lnt id=hl-8-43><a class=lnlinks href=#hl-8-43>43</a>
+</span><span class=lnt id=hl-8-44><a class=lnlinks href=#hl-8-44>44</a>
+</span><span class=lnt id=hl-8-45><a class=lnlinks href=#hl-8-45>45</a>
+</span><span class=lnt id=hl-8-46><a class=lnlinks href=#hl-8-46>46</a>
+</span><span class=lnt id=hl-8-47><a class=lnlinks href=#hl-8-47>47</a>
+</span><span class=lnt id=hl-8-48><a class=lnlinks href=#hl-8-48>48</a>
+</span><span class=lnt id=hl-8-49><a class=lnlinks href=#hl-8-49>49</a>
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-lua data-lang=lua><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kd>local</span> <span class=n>util</span> <span class=o>=</span> <span class=n>require</span> <span class=s1>&#39;lspconfig.util&#39;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kd>local</span> <span class=n>language_id_mapping</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=n>bib</span> <span class=o>=</span> <span class=s1>&#39;bibtex&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=n>plaintex</span> <span class=o>=</span> <span class=s1>&#39;tex&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=n>rnoweb</span> <span class=o>=</span> <span class=s1>&#39;sweave&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=n>rst</span> <span class=o>=</span> <span class=s1>&#39;restructuredtext&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=n>tex</span> <span class=o>=</span> <span class=s1>&#39;latex&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=n>xhtml</span> <span class=o>=</span> <span class=s1>&#39;xhtml&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=n>pandoc</span> <span class=o>=</span> <span class=s1>&#39;markdown&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kd>local</span> <span class=n>bin_name</span> <span class=o>=</span> <span class=s1>&#39;ltex-ls&#39;</span>
+</span></span><span class=line><span class=cl><span class=kr>if</span> <span class=n>vim.fn</span><span class=p>.</span><span class=n>has</span> <span class=s1>&#39;win32&#39;</span> <span class=o>==</span> <span class=mi>1</span> <span class=kr>then</span>
+</span></span><span class=line><span class=cl>  <span class=n>bin_name</span> <span class=o>=</span> <span class=n>bin_name</span> <span class=o>..</span> <span class=s1>&#39;.bat&#39;</span>
+</span></span><span class=line><span class=cl><span class=kr>end</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kr>return</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=n>default_config</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=n>cmd</span> <span class=o>=</span> <span class=p>{</span> <span class=n>bin_name</span> <span class=p>},</span>
+</span></span><span class=line><span class=cl>    <span class=n>filetypes</span> <span class=o>=</span> <span class=p>{</span> <span class=s1>&#39;bib&#39;</span><span class=p>,</span> <span class=s1>&#39;gitcommit&#39;</span><span class=p>,</span> <span class=s1>&#39;markdown&#39;</span><span class=p>,</span> <span class=s1>&#39;org&#39;</span><span class=p>,</span> <span class=s1>&#39;plaintex&#39;</span><span class=p>,</span> <span class=s1>&#39;rst&#39;</span><span class=p>,</span> <span class=s1>&#39;rnoweb&#39;</span><span class=p>,</span> <span class=s1>&#39;tex&#39;</span><span class=p>,</span> <span class=s1>&#39;pandoc&#39;</span> <span class=p>},</span>
+</span></span><span class=line><span class=cl>    <span class=n>root_dir</span> <span class=o>=</span> <span class=n>util.find_git_ancestor</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=n>single_file_support</span> <span class=o>=</span> <span class=kc>true</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=n>get_language_id</span> <span class=o>=</span> <span class=kr>function</span><span class=p>(</span><span class=n>_</span><span class=p>,</span> <span class=n>filetype</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>      <span class=kd>local</span> <span class=n>language_id</span> <span class=o>=</span> <span class=n>language_id_mapping</span><span class=p>[</span><span class=n>filetype</span><span class=p>]</span>
+</span></span><span class=line><span class=cl>      <span class=kr>if</span> <span class=n>language_id</span> <span class=kr>then</span>
+</span></span><span class=line><span class=cl>        <span class=kr>return</span> <span class=n>language_id</span>
+</span></span><span class=line><span class=cl>      <span class=kr>else</span>
+</span></span><span class=line><span class=cl>        <span class=kr>return</span> <span class=n>filetype</span>
+</span></span><span class=line><span class=cl>      <span class=kr>end</span>
+</span></span><span class=line><span class=cl>    <span class=kr>end</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=p>},</span>
+</span></span><span class=line><span class=cl>  <span class=n>docs</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=n>description</span> <span class=o>=</span> <span class=p>[</span><span class=o>=</span><span class=p>[</span>
+</span></span><span class=line><span class=cl><span class=n>https</span><span class=p>:</span><span class=o>//</span><span class=n>github.com</span><span class=o>/</span><span class=n>valentjn</span><span class=o>/</span><span class=n>ltex</span><span class=o>-</span><span class=n>ls</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=n>LTeX</span> <span class=n>Language</span> <span class=n>Server</span><span class=p>:</span> <span class=n>LSP</span> <span class=n>language</span> <span class=n>server</span> <span class=kr>for</span> <span class=n>LanguageTool</span> <span class=err>🔍✔️</span> <span class=n>with</span> <span class=n>support</span> <span class=kr>for</span> <span class=n>LaTeX</span> <span class=err>🎓</span><span class=p>,</span> <span class=n>Markdown</span> <span class=err>📝</span><span class=p>,</span> <span class=ow>and</span> <span class=n>others</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=n>To</span> <span class=n>install</span><span class=p>,</span> <span class=n>download</span> <span class=n>the</span> <span class=n>latest</span> <span class=p>[</span><span class=n>release</span><span class=p>](</span><span class=n>https</span><span class=p>:</span><span class=o>//</span><span class=n>github.com</span><span class=o>/</span><span class=n>valentjn</span><span class=o>/</span><span class=n>ltex</span><span class=o>-</span><span class=n>ls</span><span class=o>/</span><span class=n>releases</span><span class=p>)</span> <span class=ow>and</span> <span class=n>ensure</span> <span class=err>`</span><span class=n>ltex</span><span class=o>-</span><span class=n>ls</span><span class=err>`</span> <span class=n>is</span> <span class=n>on</span> <span class=n>your</span> <span class=n>path</span><span class=p>.</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=n>This</span> <span class=n>server</span> <span class=n>accepts</span> <span class=n>configuration</span> <span class=n>via</span> <span class=n>the</span> <span class=err>`</span><span class=n>settings</span><span class=err>`</span> <span class=n>key</span><span class=p>.</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=err>```</span><span class=n>lua</span>
+</span></span><span class=line><span class=cl><span class=n>settings</span> <span class=o>=</span> <span class=p>{</span>
 </span></span><span class=line><span class=cl>	<span class=n>ltex</span> <span class=o>=</span> <span class=p>{</span>
 </span></span><span class=line><span class=cl>		<span class=n>language</span> <span class=o>=</span> <span class=s2>&#34;en-GB&#34;</span><span class=p>,</span>
 </span></span><span class=line><span class=cl>	<span class=p>},</span>
-</span></span><span class=line><span class=cl><span class=p>},</span></span></span></code></pre></td></tr></table></div></div><p>To support org files or R sweave, users can define a custom filetype autocommand (or use a plugin which defines these filetypes):</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt id=hl-2-1><a class=lnlinks href=#hl-2-1>1</a>
+</span></span><span class=line><span class=cl><span class=p>},</span></span></span></code></pre></td></tr></table></div></div><p>To support org files or R sweave, users can define a custom filetype autocommand (or use a plugin which defines these filetypes):</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt id=hl-9-1><a class=lnlinks href=#hl-9-1>1</a>
 </span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-lua data-lang=lua><span class=line><span class=cl><span class=n>vim.cmd</span> <span class=s>[[ autocmd BufRead,BufNewFile *.org set filetype=org ]]</span></span></span></code></pre></td></tr></table></div></div><p>]=],
 },
-}
-{% endcode %}</p><p>{% code ~/.config/nvim/lua/lsp/python.lua lang:lua %}</p><p>local lsp_set_keymap = require(&ldquo;keybindings&rdquo;)
-local util = require &rsquo;lspconfig/util&rsquo;</p><p>require(&rsquo;lspconfig&rsquo;).pyright.setup{
-on_attach = function(_, bufnr)
-lsp_set_keymap.set_keymap(bufnr)
-end,
-cmd = { &ldquo;pyright-langserver&rdquo;, &ldquo;&ndash;stdio&rdquo; },
-filetypes = { &ldquo;python&rdquo; },
-settings = {
-python = {
-analysis = {
-autoSearchPaths = true,
-diagnosticMode = &ldquo;workspace&rdquo;,
-useLibraryCodeForTypes = true,
-typeCheckingMode = &ldquo;off&rdquo;
-},
-},
-},
-root_dir = function(fname)
-local root_files = {
-&lsquo;pyproject.toml&rsquo;,
-&lsquo;setup.py&rsquo;,
-&lsquo;setup.cfg&rsquo;,
-&lsquo;requirements.txt&rsquo;,
-&lsquo;Pipfile&rsquo;,
-&lsquo;pyrightconfig.json&rsquo;,
-}
-return util.root_pattern(unpack(root_files))(fname) or util.find_git_ancestor(fname) or util.path.dirname(fname)
-end,
-}
-{% endcode %}</p><p>{% code ~/.config/nvim/lua/lsp/keybindings.lua lang:lua %}</p><p>local pluginKeys = {}</p><p>&ndash; lsp 回调函数快捷键设置
-pluginKeys.maplsp = function(mapbuf)
-&ndash; rename
-mapbuf(&rsquo;n&rsquo;, &lsquo;<leader>rn&rsquo;, &lsquo;<cmd>lua vim.lsp.buf.rename()<cr>&rsquo;, opt)
-&ndash; code action
-mapbuf(&rsquo;n&rsquo;, &lsquo;<space>ca&rsquo;, &lsquo;<cmd>lua vim.lsp.buf.code_action()<cr>&rsquo;, opt)
-&ndash; go xx
-mapbuf(&rsquo;n&rsquo;, &lsquo;gd&rsquo;, &lsquo;<cmd>lua vim.lsp.buf.definition()<cr>&rsquo;, opt)
-mapbuf(&rsquo;n&rsquo;, &lsquo;gh&rsquo;, &lsquo;<cmd>lua vim.lsp.buf.hover()<cr>&rsquo;, opt)
-mapbuf(&rsquo;n&rsquo;, &lsquo;gD&rsquo;, &lsquo;<cmd>lua vim.lsp.buf.declaration()<cr>&rsquo;, opt)
-mapbuf(&rsquo;n&rsquo;, &lsquo;gi&rsquo;, &lsquo;<cmd>lua vim.lsp.buf.implementation()<cr>&rsquo;, opt)
-mapbuf(&rsquo;n&rsquo;, &lsquo;gr&rsquo;, &lsquo;<cmd>lua vim.lsp.buf.references()<cr>&rsquo;, opt)
-&ndash; diagnostic
-mapbuf(&rsquo;n&rsquo;, &lsquo;go&rsquo;, &lsquo;<cmd>lua vim.diagnostic.open_float()<cr>&rsquo;, opt)
-mapbuf(&rsquo;n&rsquo;, &lsquo;gp&rsquo;, &lsquo;<cmd>lua vim.diagnostic.goto_prev()<cr>&rsquo;, opt)
-mapbuf(&rsquo;n&rsquo;, &lsquo;gn&rsquo;, &lsquo;<cmd>lua vim.diagnostic.goto_next()<cr>&rsquo;, opt)
-&ndash; mapbuf(&rsquo;n&rsquo;, &lsquo;<leader>q&rsquo;, &lsquo;<cmd>lua vim.diagnostic.setloclist()<cr>&rsquo;, opt)
-&ndash; leader + =
-mapbuf(&rsquo;n&rsquo;, &lsquo;<leader>=&rsquo;, &lsquo;<cmd>lua vim.lsp.buf.formatting()<cr>&rsquo;, opt)
-&ndash; mapbuf(&rsquo;n&rsquo;, &lsquo;<c-k>&rsquo;, &lsquo;<cmd>lua vim.lsp.buf.signature_help()<cr>&rsquo;, opt)
-&ndash; mapbuf(&rsquo;n&rsquo;, &lsquo;<space>wa&rsquo;, &lsquo;<cmd>lua vim.lsp.buf.add_workspace_folder()<cr>&rsquo;, opt)
-&ndash; mapbuf(&rsquo;n&rsquo;, &lsquo;<space>wr&rsquo;, &lsquo;<cmd>lua vim.lsp.buf.remove_workspace_folder()<cr>&rsquo;, opt)
-&ndash; mapbuf(&rsquo;n&rsquo;, &lsquo;<space>wl&rsquo;, &lsquo;<cmd>lua print(vim.inspect(vim.lsp.buf.list_workspace_folders()))<cr>&rsquo;, opt)
-&ndash; mapbuf(&rsquo;n&rsquo;, &lsquo;<space>D&rsquo;, &lsquo;<cmd>lua vim.lsp.buf.type_definition()<cr>&rsquo;, opt)
-end</p><p>return pluginKeys
-{% endcode %}</p><ol start=4><li>下面是我本人针对通用文件和Markdown文件编写的代码片段，前者是一些通用命令，后者是在写博客时针对Next主题设置的特定模块。</li></ol><p>{% code ~/.vsnip/global.json lang:bash %}
-{
-&ldquo;date&rdquo;: {
-&ldquo;prefix&rdquo;: &ldquo;date&rdquo;,
-&ldquo;body&rdquo;: [
-&ldquo;${VIM:system(&lsquo;date&rsquo;)}&rdquo;
-]
-},
-&ldquo;weather&rdquo;: {
-&ldquo;prefix&rdquo;: &ldquo;weather&rdquo;,
-&ldquo;body&rdquo;: [
-&ldquo;${VIM:system(&lsquo;weather&rsquo;)}&rdquo;
-]
-},
-&ldquo;uuid&rdquo;: {
-&ldquo;prefix&rdquo;: &ldquo;uuid&rdquo;,
-&ldquo;body&rdquo;: [
-&ldquo;${VIM:system(&lsquo;python -c "import uuid, sys;sys.stdout.write(str(uuid.uuid4()))"&rsquo;)}&rdquo;
-]
-},
-&ldquo;filename&rdquo;: {
-&ldquo;prefix&rdquo;: [&ldquo;fname&rdquo;],
-&ldquo;body&rdquo;: &ldquo;$TM_FILENAME_BASE&rdquo;
-}
-}
-{% endcode %}</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt id=hl-3-1><a class=lnlinks href=#hl-3-1>  1</a>
-</span><span class=lnt id=hl-3-2><a class=lnlinks href=#hl-3-2>  2</a>
-</span><span class=lnt id=hl-3-3><a class=lnlinks href=#hl-3-3>  3</a>
-</span><span class=lnt id=hl-3-4><a class=lnlinks href=#hl-3-4>  4</a>
-</span><span class=lnt id=hl-3-5><a class=lnlinks href=#hl-3-5>  5</a>
-</span><span class=lnt id=hl-3-6><a class=lnlinks href=#hl-3-6>  6</a>
-</span><span class=lnt id=hl-3-7><a class=lnlinks href=#hl-3-7>  7</a>
-</span><span class=lnt id=hl-3-8><a class=lnlinks href=#hl-3-8>  8</a>
-</span><span class=lnt id=hl-3-9><a class=lnlinks href=#hl-3-9>  9</a>
-</span><span class=lnt id=hl-3-10><a class=lnlinks href=#hl-3-10> 10</a>
-</span><span class=lnt id=hl-3-11><a class=lnlinks href=#hl-3-11> 11</a>
-</span><span class=lnt id=hl-3-12><a class=lnlinks href=#hl-3-12> 12</a>
-</span><span class=lnt id=hl-3-13><a class=lnlinks href=#hl-3-13> 13</a>
-</span><span class=lnt id=hl-3-14><a class=lnlinks href=#hl-3-14> 14</a>
-</span><span class=lnt id=hl-3-15><a class=lnlinks href=#hl-3-15> 15</a>
-</span><span class=lnt id=hl-3-16><a class=lnlinks href=#hl-3-16> 16</a>
-</span><span class=lnt id=hl-3-17><a class=lnlinks href=#hl-3-17> 17</a>
-</span><span class=lnt id=hl-3-18><a class=lnlinks href=#hl-3-18> 18</a>
-</span><span class=lnt id=hl-3-19><a class=lnlinks href=#hl-3-19> 19</a>
-</span><span class=lnt id=hl-3-20><a class=lnlinks href=#hl-3-20> 20</a>
-</span><span class=lnt id=hl-3-21><a class=lnlinks href=#hl-3-21> 21</a>
-</span><span class=lnt id=hl-3-22><a class=lnlinks href=#hl-3-22> 22</a>
-</span><span class=lnt id=hl-3-23><a class=lnlinks href=#hl-3-23> 23</a>
-</span><span class=lnt id=hl-3-24><a class=lnlinks href=#hl-3-24> 24</a>
-</span><span class=lnt id=hl-3-25><a class=lnlinks href=#hl-3-25> 25</a>
-</span><span class=lnt id=hl-3-26><a class=lnlinks href=#hl-3-26> 26</a>
-</span><span class=lnt id=hl-3-27><a class=lnlinks href=#hl-3-27> 27</a>
-</span><span class=lnt id=hl-3-28><a class=lnlinks href=#hl-3-28> 28</a>
-</span><span class=lnt id=hl-3-29><a class=lnlinks href=#hl-3-29> 29</a>
-</span><span class=lnt id=hl-3-30><a class=lnlinks href=#hl-3-30> 30</a>
-</span><span class=lnt id=hl-3-31><a class=lnlinks href=#hl-3-31> 31</a>
-</span><span class=lnt id=hl-3-32><a class=lnlinks href=#hl-3-32> 32</a>
-</span><span class=lnt id=hl-3-33><a class=lnlinks href=#hl-3-33> 33</a>
-</span><span class=lnt id=hl-3-34><a class=lnlinks href=#hl-3-34> 34</a>
-</span><span class=lnt id=hl-3-35><a class=lnlinks href=#hl-3-35> 35</a>
-</span><span class=lnt id=hl-3-36><a class=lnlinks href=#hl-3-36> 36</a>
-</span><span class=lnt id=hl-3-37><a class=lnlinks href=#hl-3-37> 37</a>
-</span><span class=lnt id=hl-3-38><a class=lnlinks href=#hl-3-38> 38</a>
-</span><span class=lnt id=hl-3-39><a class=lnlinks href=#hl-3-39> 39</a>
-</span><span class=lnt id=hl-3-40><a class=lnlinks href=#hl-3-40> 40</a>
-</span><span class=lnt id=hl-3-41><a class=lnlinks href=#hl-3-41> 41</a>
-</span><span class=lnt id=hl-3-42><a class=lnlinks href=#hl-3-42> 42</a>
-</span><span class=lnt id=hl-3-43><a class=lnlinks href=#hl-3-43> 43</a>
-</span><span class=lnt id=hl-3-44><a class=lnlinks href=#hl-3-44> 44</a>
-</span><span class=lnt id=hl-3-45><a class=lnlinks href=#hl-3-45> 45</a>
-</span><span class=lnt id=hl-3-46><a class=lnlinks href=#hl-3-46> 46</a>
-</span><span class=lnt id=hl-3-47><a class=lnlinks href=#hl-3-47> 47</a>
-</span><span class=lnt id=hl-3-48><a class=lnlinks href=#hl-3-48> 48</a>
-</span><span class=lnt id=hl-3-49><a class=lnlinks href=#hl-3-49> 49</a>
-</span><span class=lnt id=hl-3-50><a class=lnlinks href=#hl-3-50> 50</a>
-</span><span class=lnt id=hl-3-51><a class=lnlinks href=#hl-3-51> 51</a>
-</span><span class=lnt id=hl-3-52><a class=lnlinks href=#hl-3-52> 52</a>
-</span><span class=lnt id=hl-3-53><a class=lnlinks href=#hl-3-53> 53</a>
-</span><span class=lnt id=hl-3-54><a class=lnlinks href=#hl-3-54> 54</a>
-</span><span class=lnt id=hl-3-55><a class=lnlinks href=#hl-3-55> 55</a>
-</span><span class=lnt id=hl-3-56><a class=lnlinks href=#hl-3-56> 56</a>
-</span><span class=lnt id=hl-3-57><a class=lnlinks href=#hl-3-57> 57</a>
-</span><span class=lnt id=hl-3-58><a class=lnlinks href=#hl-3-58> 58</a>
-</span><span class=lnt id=hl-3-59><a class=lnlinks href=#hl-3-59> 59</a>
-</span><span class=lnt id=hl-3-60><a class=lnlinks href=#hl-3-60> 60</a>
-</span><span class=lnt id=hl-3-61><a class=lnlinks href=#hl-3-61> 61</a>
-</span><span class=lnt id=hl-3-62><a class=lnlinks href=#hl-3-62> 62</a>
-</span><span class=lnt id=hl-3-63><a class=lnlinks href=#hl-3-63> 63</a>
-</span><span class=lnt id=hl-3-64><a class=lnlinks href=#hl-3-64> 64</a>
-</span><span class=lnt id=hl-3-65><a class=lnlinks href=#hl-3-65> 65</a>
-</span><span class=lnt id=hl-3-66><a class=lnlinks href=#hl-3-66> 66</a>
-</span><span class=lnt id=hl-3-67><a class=lnlinks href=#hl-3-67> 67</a>
-</span><span class=lnt id=hl-3-68><a class=lnlinks href=#hl-3-68> 68</a>
-</span><span class=lnt id=hl-3-69><a class=lnlinks href=#hl-3-69> 69</a>
-</span><span class=lnt id=hl-3-70><a class=lnlinks href=#hl-3-70> 70</a>
-</span><span class=lnt id=hl-3-71><a class=lnlinks href=#hl-3-71> 71</a>
-</span><span class=lnt id=hl-3-72><a class=lnlinks href=#hl-3-72> 72</a>
-</span><span class=lnt id=hl-3-73><a class=lnlinks href=#hl-3-73> 73</a>
-</span><span class=lnt id=hl-3-74><a class=lnlinks href=#hl-3-74> 74</a>
-</span><span class=lnt id=hl-3-75><a class=lnlinks href=#hl-3-75> 75</a>
-</span><span class=lnt id=hl-3-76><a class=lnlinks href=#hl-3-76> 76</a>
-</span><span class=lnt id=hl-3-77><a class=lnlinks href=#hl-3-77> 77</a>
-</span><span class=lnt id=hl-3-78><a class=lnlinks href=#hl-3-78> 78</a>
-</span><span class=lnt id=hl-3-79><a class=lnlinks href=#hl-3-79> 79</a>
-</span><span class=lnt id=hl-3-80><a class=lnlinks href=#hl-3-80> 80</a>
-</span><span class=lnt id=hl-3-81><a class=lnlinks href=#hl-3-81> 81</a>
-</span><span class=lnt id=hl-3-82><a class=lnlinks href=#hl-3-82> 82</a>
-</span><span class=lnt id=hl-3-83><a class=lnlinks href=#hl-3-83> 83</a>
-</span><span class=lnt id=hl-3-84><a class=lnlinks href=#hl-3-84> 84</a>
-</span><span class=lnt id=hl-3-85><a class=lnlinks href=#hl-3-85> 85</a>
-</span><span class=lnt id=hl-3-86><a class=lnlinks href=#hl-3-86> 86</a>
-</span><span class=lnt id=hl-3-87><a class=lnlinks href=#hl-3-87> 87</a>
-</span><span class=lnt id=hl-3-88><a class=lnlinks href=#hl-3-88> 88</a>
-</span><span class=lnt id=hl-3-89><a class=lnlinks href=#hl-3-89> 89</a>
-</span><span class=lnt id=hl-3-90><a class=lnlinks href=#hl-3-90> 90</a>
-</span><span class=lnt id=hl-3-91><a class=lnlinks href=#hl-3-91> 91</a>
-</span><span class=lnt id=hl-3-92><a class=lnlinks href=#hl-3-92> 92</a>
-</span><span class=lnt id=hl-3-93><a class=lnlinks href=#hl-3-93> 93</a>
-</span><span class=lnt id=hl-3-94><a class=lnlinks href=#hl-3-94> 94</a>
-</span><span class=lnt id=hl-3-95><a class=lnlinks href=#hl-3-95> 95</a>
-</span><span class=lnt id=hl-3-96><a class=lnlinks href=#hl-3-96> 96</a>
-</span><span class=lnt id=hl-3-97><a class=lnlinks href=#hl-3-97> 97</a>
-</span><span class=lnt id=hl-3-98><a class=lnlinks href=#hl-3-98> 98</a>
-</span><span class=lnt id=hl-3-99><a class=lnlinks href=#hl-3-99> 99</a>
-</span><span class=lnt id=hl-3-100><a class=lnlinks href=#hl-3-100>100</a>
-</span><span class=lnt id=hl-3-101><a class=lnlinks href=#hl-3-101>101</a>
-</span><span class=lnt id=hl-3-102><a class=lnlinks href=#hl-3-102>102</a>
-</span><span class=lnt id=hl-3-103><a class=lnlinks href=#hl-3-103>103</a>
+}</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt id=hl-10-1><a class=lnlinks href=#hl-10-1> 1</a>
+</span><span class=lnt id=hl-10-2><a class=lnlinks href=#hl-10-2> 2</a>
+</span><span class=lnt id=hl-10-3><a class=lnlinks href=#hl-10-3> 3</a>
+</span><span class=lnt id=hl-10-4><a class=lnlinks href=#hl-10-4> 4</a>
+</span><span class=lnt id=hl-10-5><a class=lnlinks href=#hl-10-5> 5</a>
+</span><span class=lnt id=hl-10-6><a class=lnlinks href=#hl-10-6> 6</a>
+</span><span class=lnt id=hl-10-7><a class=lnlinks href=#hl-10-7> 7</a>
+</span><span class=lnt id=hl-10-8><a class=lnlinks href=#hl-10-8> 8</a>
+</span><span class=lnt id=hl-10-9><a class=lnlinks href=#hl-10-9> 9</a>
+</span><span class=lnt id=hl-10-10><a class=lnlinks href=#hl-10-10>10</a>
+</span><span class=lnt id=hl-10-11><a class=lnlinks href=#hl-10-11>11</a>
+</span><span class=lnt id=hl-10-12><a class=lnlinks href=#hl-10-12>12</a>
+</span><span class=lnt id=hl-10-13><a class=lnlinks href=#hl-10-13>13</a>
+</span><span class=lnt id=hl-10-14><a class=lnlinks href=#hl-10-14>14</a>
+</span><span class=lnt id=hl-10-15><a class=lnlinks href=#hl-10-15>15</a>
+</span><span class=lnt id=hl-10-16><a class=lnlinks href=#hl-10-16>16</a>
+</span><span class=lnt id=hl-10-17><a class=lnlinks href=#hl-10-17>17</a>
+</span><span class=lnt id=hl-10-18><a class=lnlinks href=#hl-10-18>18</a>
+</span><span class=lnt id=hl-10-19><a class=lnlinks href=#hl-10-19>19</a>
+</span><span class=lnt id=hl-10-20><a class=lnlinks href=#hl-10-20>20</a>
+</span><span class=lnt id=hl-10-21><a class=lnlinks href=#hl-10-21>21</a>
+</span><span class=lnt id=hl-10-22><a class=lnlinks href=#hl-10-22>22</a>
+</span><span class=lnt id=hl-10-23><a class=lnlinks href=#hl-10-23>23</a>
+</span><span class=lnt id=hl-10-24><a class=lnlinks href=#hl-10-24>24</a>
+</span><span class=lnt id=hl-10-25><a class=lnlinks href=#hl-10-25>25</a>
+</span><span class=lnt id=hl-10-26><a class=lnlinks href=#hl-10-26>26</a>
+</span><span class=lnt id=hl-10-27><a class=lnlinks href=#hl-10-27>27</a>
+</span><span class=lnt id=hl-10-28><a class=lnlinks href=#hl-10-28>28</a>
+</span><span class=lnt id=hl-10-29><a class=lnlinks href=#hl-10-29>29</a>
+</span><span class=lnt id=hl-10-30><a class=lnlinks href=#hl-10-30>30</a>
+</span><span class=lnt id=hl-10-31><a class=lnlinks href=#hl-10-31>31</a>
+</span><span class=lnt id=hl-10-32><a class=lnlinks href=#hl-10-32>32</a>
+</span><span class=lnt id=hl-10-33><a class=lnlinks href=#hl-10-33>33</a>
+</span><span class=lnt id=hl-10-34><a class=lnlinks href=#hl-10-34>34</a>
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-fallback data-lang=fallback><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>```lua
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>local lsp_set_keymap = require(&#34;keybindings&#34;)
+</span></span><span class=line><span class=cl>local util = require &#39;lspconfig/util&#39;
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>require(&#39;lspconfig&#39;).pyright.setup{
+</span></span><span class=line><span class=cl>    on_attach = function(_, bufnr)
+</span></span><span class=line><span class=cl>        lsp_set_keymap.set_keymap(bufnr)
+</span></span><span class=line><span class=cl>    end,
+</span></span><span class=line><span class=cl>    cmd = { &#34;pyright-langserver&#34;, &#34;--stdio&#34; },
+</span></span><span class=line><span class=cl>    filetypes = { &#34;python&#34; },
+</span></span><span class=line><span class=cl>    settings = {
+</span></span><span class=line><span class=cl>        python = {
+</span></span><span class=line><span class=cl>            analysis = {
+</span></span><span class=line><span class=cl>                autoSearchPaths = true,
+</span></span><span class=line><span class=cl>                diagnosticMode = &#34;workspace&#34;,
+</span></span><span class=line><span class=cl>                useLibraryCodeForTypes = true,
+</span></span><span class=line><span class=cl>                typeCheckingMode = &#34;off&#34;
+</span></span><span class=line><span class=cl>            },
+</span></span><span class=line><span class=cl>        },
+</span></span><span class=line><span class=cl>    },
+</span></span><span class=line><span class=cl>    root_dir = function(fname)
+</span></span><span class=line><span class=cl>        local root_files = {
+</span></span><span class=line><span class=cl>            &#39;pyproject.toml&#39;,
+</span></span><span class=line><span class=cl>            &#39;setup.py&#39;,
+</span></span><span class=line><span class=cl>            &#39;setup.cfg&#39;,
+</span></span><span class=line><span class=cl>            &#39;requirements.txt&#39;,
+</span></span><span class=line><span class=cl>            &#39;Pipfile&#39;,
+</span></span><span class=line><span class=cl>            &#39;pyrightconfig.json&#39;,
+</span></span><span class=line><span class=cl>        }
+</span></span><span class=line><span class=cl>        return util.root_pattern(unpack(root_files))(fname) or util.find_git_ancestor(fname) or util.path.dirname(fname)
+</span></span><span class=line><span class=cl>    end,
+</span></span><span class=line><span class=cl>}</span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt id=hl-11-1><a class=lnlinks href=#hl-11-1> 1</a>
+</span><span class=lnt id=hl-11-2><a class=lnlinks href=#hl-11-2> 2</a>
+</span><span class=lnt id=hl-11-3><a class=lnlinks href=#hl-11-3> 3</a>
+</span><span class=lnt id=hl-11-4><a class=lnlinks href=#hl-11-4> 4</a>
+</span><span class=lnt id=hl-11-5><a class=lnlinks href=#hl-11-5> 5</a>
+</span><span class=lnt id=hl-11-6><a class=lnlinks href=#hl-11-6> 6</a>
+</span><span class=lnt id=hl-11-7><a class=lnlinks href=#hl-11-7> 7</a>
+</span><span class=lnt id=hl-11-8><a class=lnlinks href=#hl-11-8> 8</a>
+</span><span class=lnt id=hl-11-9><a class=lnlinks href=#hl-11-9> 9</a>
+</span><span class=lnt id=hl-11-10><a class=lnlinks href=#hl-11-10>10</a>
+</span><span class=lnt id=hl-11-11><a class=lnlinks href=#hl-11-11>11</a>
+</span><span class=lnt id=hl-11-12><a class=lnlinks href=#hl-11-12>12</a>
+</span><span class=lnt id=hl-11-13><a class=lnlinks href=#hl-11-13>13</a>
+</span><span class=lnt id=hl-11-14><a class=lnlinks href=#hl-11-14>14</a>
+</span><span class=lnt id=hl-11-15><a class=lnlinks href=#hl-11-15>15</a>
+</span><span class=lnt id=hl-11-16><a class=lnlinks href=#hl-11-16>16</a>
+</span><span class=lnt id=hl-11-17><a class=lnlinks href=#hl-11-17>17</a>
+</span><span class=lnt id=hl-11-18><a class=lnlinks href=#hl-11-18>18</a>
+</span><span class=lnt id=hl-11-19><a class=lnlinks href=#hl-11-19>19</a>
+</span><span class=lnt id=hl-11-20><a class=lnlinks href=#hl-11-20>20</a>
+</span><span class=lnt id=hl-11-21><a class=lnlinks href=#hl-11-21>21</a>
+</span><span class=lnt id=hl-11-22><a class=lnlinks href=#hl-11-22>22</a>
+</span><span class=lnt id=hl-11-23><a class=lnlinks href=#hl-11-23>23</a>
+</span><span class=lnt id=hl-11-24><a class=lnlinks href=#hl-11-24>24</a>
+</span><span class=lnt id=hl-11-25><a class=lnlinks href=#hl-11-25>25</a>
+</span><span class=lnt id=hl-11-26><a class=lnlinks href=#hl-11-26>26</a>
+</span><span class=lnt id=hl-11-27><a class=lnlinks href=#hl-11-27>27</a>
+</span><span class=lnt id=hl-11-28><a class=lnlinks href=#hl-11-28>28</a>
+</span><span class=lnt id=hl-11-29><a class=lnlinks href=#hl-11-29>29</a>
+</span><span class=lnt id=hl-11-30><a class=lnlinks href=#hl-11-30>30</a>
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-lua data-lang=lua><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kd>local</span> <span class=n>pluginKeys</span> <span class=o>=</span> <span class=p>{}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1>-- lsp 回调函数快捷键设置</span>
+</span></span><span class=line><span class=cl><span class=n>pluginKeys.maplsp</span> <span class=o>=</span> <span class=kr>function</span><span class=p>(</span><span class=n>mapbuf</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=c1>-- rename</span>
+</span></span><span class=line><span class=cl>  <span class=n>mapbuf</span><span class=p>(</span><span class=s1>&#39;n&#39;</span><span class=p>,</span> <span class=s1>&#39;&lt;leader&gt;rn&#39;</span><span class=p>,</span> <span class=s1>&#39;&lt;cmd&gt;lua vim.lsp.buf.rename()&lt;CR&gt;&#39;</span><span class=p>,</span> <span class=n>opt</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=c1>-- code action</span>
+</span></span><span class=line><span class=cl>  <span class=n>mapbuf</span><span class=p>(</span><span class=s1>&#39;n&#39;</span><span class=p>,</span> <span class=s1>&#39;&lt;space&gt;ca&#39;</span><span class=p>,</span> <span class=s1>&#39;&lt;cmd&gt;lua vim.lsp.buf.code_action()&lt;CR&gt;&#39;</span><span class=p>,</span> <span class=n>opt</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=c1>-- go xx</span>
+</span></span><span class=line><span class=cl>  <span class=n>mapbuf</span><span class=p>(</span><span class=s1>&#39;n&#39;</span><span class=p>,</span> <span class=s1>&#39;gd&#39;</span><span class=p>,</span> <span class=s1>&#39;&lt;cmd&gt;lua vim.lsp.buf.definition()&lt;CR&gt;&#39;</span><span class=p>,</span> <span class=n>opt</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=n>mapbuf</span><span class=p>(</span><span class=s1>&#39;n&#39;</span><span class=p>,</span> <span class=s1>&#39;gh&#39;</span><span class=p>,</span> <span class=s1>&#39;&lt;cmd&gt;lua vim.lsp.buf.hover()&lt;CR&gt;&#39;</span><span class=p>,</span> <span class=n>opt</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=n>mapbuf</span><span class=p>(</span><span class=s1>&#39;n&#39;</span><span class=p>,</span> <span class=s1>&#39;gD&#39;</span><span class=p>,</span> <span class=s1>&#39;&lt;cmd&gt;lua vim.lsp.buf.declaration()&lt;CR&gt;&#39;</span><span class=p>,</span> <span class=n>opt</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=n>mapbuf</span><span class=p>(</span><span class=s1>&#39;n&#39;</span><span class=p>,</span> <span class=s1>&#39;gi&#39;</span><span class=p>,</span> <span class=s1>&#39;&lt;cmd&gt;lua vim.lsp.buf.implementation()&lt;CR&gt;&#39;</span><span class=p>,</span> <span class=n>opt</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=n>mapbuf</span><span class=p>(</span><span class=s1>&#39;n&#39;</span><span class=p>,</span> <span class=s1>&#39;gr&#39;</span><span class=p>,</span> <span class=s1>&#39;&lt;cmd&gt;lua vim.lsp.buf.references()&lt;CR&gt;&#39;</span><span class=p>,</span> <span class=n>opt</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=c1>-- diagnostic</span>
+</span></span><span class=line><span class=cl>  <span class=n>mapbuf</span><span class=p>(</span><span class=s1>&#39;n&#39;</span><span class=p>,</span> <span class=s1>&#39;go&#39;</span><span class=p>,</span> <span class=s1>&#39;&lt;cmd&gt;lua vim.diagnostic.open_float()&lt;CR&gt;&#39;</span><span class=p>,</span> <span class=n>opt</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=n>mapbuf</span><span class=p>(</span><span class=s1>&#39;n&#39;</span><span class=p>,</span> <span class=s1>&#39;gp&#39;</span><span class=p>,</span> <span class=s1>&#39;&lt;cmd&gt;lua vim.diagnostic.goto_prev()&lt;CR&gt;&#39;</span><span class=p>,</span> <span class=n>opt</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=n>mapbuf</span><span class=p>(</span><span class=s1>&#39;n&#39;</span><span class=p>,</span> <span class=s1>&#39;gn&#39;</span><span class=p>,</span> <span class=s1>&#39;&lt;cmd&gt;lua vim.diagnostic.goto_next()&lt;CR&gt;&#39;</span><span class=p>,</span> <span class=n>opt</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=c1>-- mapbuf(&#39;n&#39;, &#39;&lt;leader&gt;q&#39;, &#39;&lt;cmd&gt;lua vim.diagnostic.setloclist()&lt;CR&gt;&#39;, opt)</span>
+</span></span><span class=line><span class=cl>  <span class=c1>-- leader + =</span>
+</span></span><span class=line><span class=cl>  <span class=n>mapbuf</span><span class=p>(</span><span class=s1>&#39;n&#39;</span><span class=p>,</span> <span class=s1>&#39;&lt;leader&gt;=&#39;</span><span class=p>,</span> <span class=s1>&#39;&lt;cmd&gt;lua vim.lsp.buf.formatting()&lt;CR&gt;&#39;</span><span class=p>,</span> <span class=n>opt</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  <span class=c1>-- mapbuf(&#39;n&#39;, &#39;&lt;C-k&gt;&#39;, &#39;&lt;cmd&gt;lua vim.lsp.buf.signature_help()&lt;CR&gt;&#39;, opt)</span>
+</span></span><span class=line><span class=cl>  <span class=c1>-- mapbuf(&#39;n&#39;, &#39;&lt;space&gt;wa&#39;, &#39;&lt;cmd&gt;lua vim.lsp.buf.add_workspace_folder()&lt;CR&gt;&#39;, opt)</span>
+</span></span><span class=line><span class=cl>  <span class=c1>-- mapbuf(&#39;n&#39;, &#39;&lt;space&gt;wr&#39;, &#39;&lt;cmd&gt;lua vim.lsp.buf.remove_workspace_folder()&lt;CR&gt;&#39;, opt)</span>
+</span></span><span class=line><span class=cl>  <span class=c1>-- mapbuf(&#39;n&#39;, &#39;&lt;space&gt;wl&#39;, &#39;&lt;cmd&gt;lua print(vim.inspect(vim.lsp.buf.list_workspace_folders()))&lt;CR&gt;&#39;, opt)</span>
+</span></span><span class=line><span class=cl>  <span class=c1>-- mapbuf(&#39;n&#39;, &#39;&lt;space&gt;D&#39;, &#39;&lt;cmd&gt;lua vim.lsp.buf.type_definition()&lt;CR&gt;&#39;, opt)</span>
+</span></span><span class=line><span class=cl><span class=kr>end</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kr>return</span> <span class=n>pluginKeys</span></span></span></code></pre></td></tr></table></div></div><ol start=4><li>下面是我本人针对通用文件和Markdown文件编写的代码片段，前者是一些通用命令，后者是在写博客时针对Next主题设置的特定模块。</li></ol><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt id=hl-12-1><a class=lnlinks href=#hl-12-1> 1</a>
+</span><span class=lnt id=hl-12-2><a class=lnlinks href=#hl-12-2> 2</a>
+</span><span class=lnt id=hl-12-3><a class=lnlinks href=#hl-12-3> 3</a>
+</span><span class=lnt id=hl-12-4><a class=lnlinks href=#hl-12-4> 4</a>
+</span><span class=lnt id=hl-12-5><a class=lnlinks href=#hl-12-5> 5</a>
+</span><span class=lnt id=hl-12-6><a class=lnlinks href=#hl-12-6> 6</a>
+</span><span class=lnt id=hl-12-7><a class=lnlinks href=#hl-12-7> 7</a>
+</span><span class=lnt id=hl-12-8><a class=lnlinks href=#hl-12-8> 8</a>
+</span><span class=lnt id=hl-12-9><a class=lnlinks href=#hl-12-9> 9</a>
+</span><span class=lnt id=hl-12-10><a class=lnlinks href=#hl-12-10>10</a>
+</span><span class=lnt id=hl-12-11><a class=lnlinks href=#hl-12-11>11</a>
+</span><span class=lnt id=hl-12-12><a class=lnlinks href=#hl-12-12>12</a>
+</span><span class=lnt id=hl-12-13><a class=lnlinks href=#hl-12-13>13</a>
+</span><span class=lnt id=hl-12-14><a class=lnlinks href=#hl-12-14>14</a>
+</span><span class=lnt id=hl-12-15><a class=lnlinks href=#hl-12-15>15</a>
+</span><span class=lnt id=hl-12-16><a class=lnlinks href=#hl-12-16>16</a>
+</span><span class=lnt id=hl-12-17><a class=lnlinks href=#hl-12-17>17</a>
+</span><span class=lnt id=hl-12-18><a class=lnlinks href=#hl-12-18>18</a>
+</span><span class=lnt id=hl-12-19><a class=lnlinks href=#hl-12-19>19</a>
+</span><span class=lnt id=hl-12-20><a class=lnlinks href=#hl-12-20>20</a>
+</span><span class=lnt id=hl-12-21><a class=lnlinks href=#hl-12-21>21</a>
+</span><span class=lnt id=hl-12-22><a class=lnlinks href=#hl-12-22>22</a>
+</span><span class=lnt id=hl-12-23><a class=lnlinks href=#hl-12-23>23</a>
+</span><span class=lnt id=hl-12-24><a class=lnlinks href=#hl-12-24>24</a>
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl><span class=o>{</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;date&#34;</span>: <span class=o>{</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;prefix&#34;</span>: <span class=s2>&#34;date&#34;</span>,
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;body&#34;</span>: <span class=o>[</span>
+</span></span><span class=line><span class=cl>         <span class=s2>&#34;</span><span class=si>${</span><span class=nv>VIM</span><span class=p>:</span><span class=nv>system</span><span class=p>(</span><span class=s1>&#39;date&#39;</span><span class=p>)</span><span class=si>}</span><span class=s2>&#34;</span>
+</span></span><span class=line><span class=cl>        <span class=o>]</span>
+</span></span><span class=line><span class=cl>    <span class=o>}</span>,
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;weather&#34;</span>: <span class=o>{</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;prefix&#34;</span>: <span class=s2>&#34;weather&#34;</span>,
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;body&#34;</span>: <span class=o>[</span>
+</span></span><span class=line><span class=cl>         <span class=s2>&#34;</span><span class=si>${</span><span class=nv>VIM</span><span class=p>:</span><span class=nv>system</span><span class=p>(</span><span class=s1>&#39;weather&#39;</span><span class=p>)</span><span class=si>}</span><span class=s2>&#34;</span>
+</span></span><span class=line><span class=cl>        <span class=o>]</span>
+</span></span><span class=line><span class=cl>    <span class=o>}</span>,
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;uuid&#34;</span>: <span class=o>{</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;prefix&#34;</span>: <span class=s2>&#34;uuid&#34;</span>,
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;body&#34;</span>: <span class=o>[</span>
+</span></span><span class=line><span class=cl>         <span class=s2>&#34;</span><span class=si>${</span><span class=nv>VIM</span><span class=p>:</span><span class=nv>system</span><span class=p>(</span><span class=s1>&#39;python -c \&#34;import uuid, sys;sys.stdout.write(str(uuid.uuid4()))\&#34;&#39;</span><span class=p>)</span><span class=si>}</span><span class=s2>&#34;</span>
+</span></span><span class=line><span class=cl>        <span class=o>]</span>
+</span></span><span class=line><span class=cl>    <span class=o>}</span>,
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;filename&#34;</span>: <span class=o>{</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;prefix&#34;</span>: <span class=o>[</span><span class=s2>&#34;fname&#34;</span><span class=o>]</span>,
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;body&#34;</span>: <span class=s2>&#34;</span><span class=nv>$TM_FILENAME_BASE</span><span class=s2>&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=o>}</span>
+</span></span><span class=line><span class=cl><span class=o>}</span></span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt id=hl-13-1><a class=lnlinks href=#hl-13-1>  1</a>
+</span><span class=lnt id=hl-13-2><a class=lnlinks href=#hl-13-2>  2</a>
+</span><span class=lnt id=hl-13-3><a class=lnlinks href=#hl-13-3>  3</a>
+</span><span class=lnt id=hl-13-4><a class=lnlinks href=#hl-13-4>  4</a>
+</span><span class=lnt id=hl-13-5><a class=lnlinks href=#hl-13-5>  5</a>
+</span><span class=lnt id=hl-13-6><a class=lnlinks href=#hl-13-6>  6</a>
+</span><span class=lnt id=hl-13-7><a class=lnlinks href=#hl-13-7>  7</a>
+</span><span class=lnt id=hl-13-8><a class=lnlinks href=#hl-13-8>  8</a>
+</span><span class=lnt id=hl-13-9><a class=lnlinks href=#hl-13-9>  9</a>
+</span><span class=lnt id=hl-13-10><a class=lnlinks href=#hl-13-10> 10</a>
+</span><span class=lnt id=hl-13-11><a class=lnlinks href=#hl-13-11> 11</a>
+</span><span class=lnt id=hl-13-12><a class=lnlinks href=#hl-13-12> 12</a>
+</span><span class=lnt id=hl-13-13><a class=lnlinks href=#hl-13-13> 13</a>
+</span><span class=lnt id=hl-13-14><a class=lnlinks href=#hl-13-14> 14</a>
+</span><span class=lnt id=hl-13-15><a class=lnlinks href=#hl-13-15> 15</a>
+</span><span class=lnt id=hl-13-16><a class=lnlinks href=#hl-13-16> 16</a>
+</span><span class=lnt id=hl-13-17><a class=lnlinks href=#hl-13-17> 17</a>
+</span><span class=lnt id=hl-13-18><a class=lnlinks href=#hl-13-18> 18</a>
+</span><span class=lnt id=hl-13-19><a class=lnlinks href=#hl-13-19> 19</a>
+</span><span class=lnt id=hl-13-20><a class=lnlinks href=#hl-13-20> 20</a>
+</span><span class=lnt id=hl-13-21><a class=lnlinks href=#hl-13-21> 21</a>
+</span><span class=lnt id=hl-13-22><a class=lnlinks href=#hl-13-22> 22</a>
+</span><span class=lnt id=hl-13-23><a class=lnlinks href=#hl-13-23> 23</a>
+</span><span class=lnt id=hl-13-24><a class=lnlinks href=#hl-13-24> 24</a>
+</span><span class=lnt id=hl-13-25><a class=lnlinks href=#hl-13-25> 25</a>
+</span><span class=lnt id=hl-13-26><a class=lnlinks href=#hl-13-26> 26</a>
+</span><span class=lnt id=hl-13-27><a class=lnlinks href=#hl-13-27> 27</a>
+</span><span class=lnt id=hl-13-28><a class=lnlinks href=#hl-13-28> 28</a>
+</span><span class=lnt id=hl-13-29><a class=lnlinks href=#hl-13-29> 29</a>
+</span><span class=lnt id=hl-13-30><a class=lnlinks href=#hl-13-30> 30</a>
+</span><span class=lnt id=hl-13-31><a class=lnlinks href=#hl-13-31> 31</a>
+</span><span class=lnt id=hl-13-32><a class=lnlinks href=#hl-13-32> 32</a>
+</span><span class=lnt id=hl-13-33><a class=lnlinks href=#hl-13-33> 33</a>
+</span><span class=lnt id=hl-13-34><a class=lnlinks href=#hl-13-34> 34</a>
+</span><span class=lnt id=hl-13-35><a class=lnlinks href=#hl-13-35> 35</a>
+</span><span class=lnt id=hl-13-36><a class=lnlinks href=#hl-13-36> 36</a>
+</span><span class=lnt id=hl-13-37><a class=lnlinks href=#hl-13-37> 37</a>
+</span><span class=lnt id=hl-13-38><a class=lnlinks href=#hl-13-38> 38</a>
+</span><span class=lnt id=hl-13-39><a class=lnlinks href=#hl-13-39> 39</a>
+</span><span class=lnt id=hl-13-40><a class=lnlinks href=#hl-13-40> 40</a>
+</span><span class=lnt id=hl-13-41><a class=lnlinks href=#hl-13-41> 41</a>
+</span><span class=lnt id=hl-13-42><a class=lnlinks href=#hl-13-42> 42</a>
+</span><span class=lnt id=hl-13-43><a class=lnlinks href=#hl-13-43> 43</a>
+</span><span class=lnt id=hl-13-44><a class=lnlinks href=#hl-13-44> 44</a>
+</span><span class=lnt id=hl-13-45><a class=lnlinks href=#hl-13-45> 45</a>
+</span><span class=lnt id=hl-13-46><a class=lnlinks href=#hl-13-46> 46</a>
+</span><span class=lnt id=hl-13-47><a class=lnlinks href=#hl-13-47> 47</a>
+</span><span class=lnt id=hl-13-48><a class=lnlinks href=#hl-13-48> 48</a>
+</span><span class=lnt id=hl-13-49><a class=lnlinks href=#hl-13-49> 49</a>
+</span><span class=lnt id=hl-13-50><a class=lnlinks href=#hl-13-50> 50</a>
+</span><span class=lnt id=hl-13-51><a class=lnlinks href=#hl-13-51> 51</a>
+</span><span class=lnt id=hl-13-52><a class=lnlinks href=#hl-13-52> 52</a>
+</span><span class=lnt id=hl-13-53><a class=lnlinks href=#hl-13-53> 53</a>
+</span><span class=lnt id=hl-13-54><a class=lnlinks href=#hl-13-54> 54</a>
+</span><span class=lnt id=hl-13-55><a class=lnlinks href=#hl-13-55> 55</a>
+</span><span class=lnt id=hl-13-56><a class=lnlinks href=#hl-13-56> 56</a>
+</span><span class=lnt id=hl-13-57><a class=lnlinks href=#hl-13-57> 57</a>
+</span><span class=lnt id=hl-13-58><a class=lnlinks href=#hl-13-58> 58</a>
+</span><span class=lnt id=hl-13-59><a class=lnlinks href=#hl-13-59> 59</a>
+</span><span class=lnt id=hl-13-60><a class=lnlinks href=#hl-13-60> 60</a>
+</span><span class=lnt id=hl-13-61><a class=lnlinks href=#hl-13-61> 61</a>
+</span><span class=lnt id=hl-13-62><a class=lnlinks href=#hl-13-62> 62</a>
+</span><span class=lnt id=hl-13-63><a class=lnlinks href=#hl-13-63> 63</a>
+</span><span class=lnt id=hl-13-64><a class=lnlinks href=#hl-13-64> 64</a>
+</span><span class=lnt id=hl-13-65><a class=lnlinks href=#hl-13-65> 65</a>
+</span><span class=lnt id=hl-13-66><a class=lnlinks href=#hl-13-66> 66</a>
+</span><span class=lnt id=hl-13-67><a class=lnlinks href=#hl-13-67> 67</a>
+</span><span class=lnt id=hl-13-68><a class=lnlinks href=#hl-13-68> 68</a>
+</span><span class=lnt id=hl-13-69><a class=lnlinks href=#hl-13-69> 69</a>
+</span><span class=lnt id=hl-13-70><a class=lnlinks href=#hl-13-70> 70</a>
+</span><span class=lnt id=hl-13-71><a class=lnlinks href=#hl-13-71> 71</a>
+</span><span class=lnt id=hl-13-72><a class=lnlinks href=#hl-13-72> 72</a>
+</span><span class=lnt id=hl-13-73><a class=lnlinks href=#hl-13-73> 73</a>
+</span><span class=lnt id=hl-13-74><a class=lnlinks href=#hl-13-74> 74</a>
+</span><span class=lnt id=hl-13-75><a class=lnlinks href=#hl-13-75> 75</a>
+</span><span class=lnt id=hl-13-76><a class=lnlinks href=#hl-13-76> 76</a>
+</span><span class=lnt id=hl-13-77><a class=lnlinks href=#hl-13-77> 77</a>
+</span><span class=lnt id=hl-13-78><a class=lnlinks href=#hl-13-78> 78</a>
+</span><span class=lnt id=hl-13-79><a class=lnlinks href=#hl-13-79> 79</a>
+</span><span class=lnt id=hl-13-80><a class=lnlinks href=#hl-13-80> 80</a>
+</span><span class=lnt id=hl-13-81><a class=lnlinks href=#hl-13-81> 81</a>
+</span><span class=lnt id=hl-13-82><a class=lnlinks href=#hl-13-82> 82</a>
+</span><span class=lnt id=hl-13-83><a class=lnlinks href=#hl-13-83> 83</a>
+</span><span class=lnt id=hl-13-84><a class=lnlinks href=#hl-13-84> 84</a>
+</span><span class=lnt id=hl-13-85><a class=lnlinks href=#hl-13-85> 85</a>
+</span><span class=lnt id=hl-13-86><a class=lnlinks href=#hl-13-86> 86</a>
+</span><span class=lnt id=hl-13-87><a class=lnlinks href=#hl-13-87> 87</a>
+</span><span class=lnt id=hl-13-88><a class=lnlinks href=#hl-13-88> 88</a>
+</span><span class=lnt id=hl-13-89><a class=lnlinks href=#hl-13-89> 89</a>
+</span><span class=lnt id=hl-13-90><a class=lnlinks href=#hl-13-90> 90</a>
+</span><span class=lnt id=hl-13-91><a class=lnlinks href=#hl-13-91> 91</a>
+</span><span class=lnt id=hl-13-92><a class=lnlinks href=#hl-13-92> 92</a>
+</span><span class=lnt id=hl-13-93><a class=lnlinks href=#hl-13-93> 93</a>
+</span><span class=lnt id=hl-13-94><a class=lnlinks href=#hl-13-94> 94</a>
+</span><span class=lnt id=hl-13-95><a class=lnlinks href=#hl-13-95> 95</a>
+</span><span class=lnt id=hl-13-96><a class=lnlinks href=#hl-13-96> 96</a>
+</span><span class=lnt id=hl-13-97><a class=lnlinks href=#hl-13-97> 97</a>
+</span><span class=lnt id=hl-13-98><a class=lnlinks href=#hl-13-98> 98</a>
+</span><span class=lnt id=hl-13-99><a class=lnlinks href=#hl-13-99> 99</a>
+</span><span class=lnt id=hl-13-100><a class=lnlinks href=#hl-13-100>100</a>
+</span><span class=lnt id=hl-13-101><a class=lnlinks href=#hl-13-101>101</a>
+</span><span class=lnt id=hl-13-102><a class=lnlinks href=#hl-13-102>102</a>
+</span><span class=lnt id=hl-13-103><a class=lnlinks href=#hl-13-103>103</a>
 </span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl><span class=o>{</span>
 </span></span><span class=line><span class=cl>    <span class=s2>&#34;code&#34;</span>: <span class=o>{</span>
 </span></span><span class=line><span class=cl>        <span class=s2>&#34;prefix&#34;</span>: <span class=o>[</span><span class=s2>&#34;code&#34;</span><span class=o>]</span>,
 </span></span><span class=line><span class=cl>        <span class=s2>&#34;body&#34;</span>: <span class=o>[</span>
 </span></span><span class=line><span class=cl>            <span class=s2>&#34;{% code &lt;+title+&gt; lang:</span><span class=si>${</span><span class=nv>1</span><span class=p>|bash,python,lua,perl,yaml,ruby|</span><span class=si>}</span><span class=s2> %}&#34;</span>,
 </span></span><span class=line><span class=cl>            <span class=s2>&#34;&lt;+code+&gt;&#34;</span>,
-</span></span><span class=line><span class=cl>            <span class=s2>&#34;{% endcode %}&#34;</span>
+</span></span><span class=line><span class=cl>            <span class=s2>&#34;```&#34;</span>
 </span></span><span class=line><span class=cl>        <span class=o>]</span>,
 </span></span><span class=line><span class=cl>        <span class=s2>&#34;description&#34;</span>: <span class=s2>&#34;Next theme environment for Hexo&#34;</span>
 </span></span><span class=line><span class=cl>    <span class=o>}</span>,
@@ -822,4 +1275,4 @@ end</p><p>return pluginKeys
 <span class=lang-name>简体中文</span></div></div></div></div><div class=copyright>&copy;
 <span itemprop=copyrightYear>2022 - 2026
 </span><span class=with-love><i class="fa fa-heart"></i>
-</span><span class=author itemprop=copyrightHolder>Zhen-Hua Feng</span></div><div class=powered-by>由 <a href=https://gohugo.io title=0.170.1 target=_blank>Hugo</a> & <a href=https://github.com/hugo-next/hugo-theme-next title='Custom build based on v4.8.3.' target=_blank>Hugo NexT.Gemini</a> 强力驱动</div></div></footer><script class=next-config data-name=page type=application/json>{"clipboard":{"js":{"alias":"clipboard","file":"dist/clipboard.min.js","name":"clipboard.js","version":"2.0.11"}},"comments":false,"expired":false,"isHome":false,"isPage":true,"math":{"js":{"file":"es5/tex-mml-svg.js","name":"mathjax","version":"3.2.2"},"render":"mathjax"},"path":"%E4%BD%BF%E7%94%A8lua%E9%85%8D%E7%BD%AEneovim","permalink":"/2023/06/16/%E4%BD%BF%E7%94%A8lua%E9%85%8D%E7%BD%AEneovim/","title":"使用Lua配置Neovim","toc":true}</script><script type=text/javascript src=https://s4.zstatic.net/ajax/libs/animejs/3.2.2/anime.min.js crossorigin=anonymous defer></script><script type=text/javascript src=https://s4.zstatic.net/ajax/libs/viewerjs/1.11.6/viewer.min.js crossorigin=anonymous defer></script><script class=next-config data-name=main type=application/json>{"bookmark":{"color":"#9400D3","enable":false,"save":"manual"},"copybtn":true,"darkmode":false,"hostname":"/","i18n":{"ds_day":" 天前","ds_days":" 天 ","ds_hour":" 小时前","ds_hours":" 小时 ","ds_just":"刚刚","ds_min":" 分钟前","ds_mins":" 分钟","ds_month":" 个月前","ds_years":" 年 ","empty":"没有找到任何搜索结果：${query}","hits":"找到 ${hits} 个搜索结果","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","placeholder":"搜索..."},"isMultiLang":true,"lang":"zh-CN","lazyload":false,"localSearch":{"enable":true,"limit":1e3,"path":"/searchindexes.xml","preload":false,"topnperarticle":-1,"trigger":"auto","unescape":false},"motion":{"async":true,"enable":true,"transition":{"collheader":"slideInRight","postblock":"fadeIn","postbody":"fadeInDown","postheader":"fadeInDown","sidebar":"fadeInUp"}},"postmeta":{"comments":{"enable":false,"plugin":"waline"},"views":{"enable":false,"plugin":"busuanzi"}},"root":"/","scheme":"Gemini","share":{"addtoany":{"js":"https://static.addtoany.com/menu/page.js","locale":"zh-CN","num":8},"enable":false},"sidebar":{"display":"post","offset":12,"padding":18,"position":"left","width":256},"vendor":{"plugins":"zstatic","router":{"home":"https://www.zstatic.net","logo":"https://www.zstatic.net/logo.png","name":"zstatic","type":"modern","url":"https://s4.zstatic.net/ajax/libs"}},"version":"Custom build based on v4.8.3.","waline":{"cfg":{"emoji":false,"imguploader":false,"placeholder":"请文明发言哟 ヾ(≧▽≦*)o","reaction":false,"reactiontext":["点赞","踩一下","得意","不屑","尴尬","睡觉"],"reactiontitle":"你认为这篇文章怎么样？","requiredmeta":["nick","mail"],"serverurl":null,"sofa":"快来发表你的意见吧 (≧∀≦)ゞ","wordlimit":200},"css":{"alias":"@waline/client","file":"dist/waline.css","name":"waline","version":"2.15.8"},"js":{"alias":"@waline/client","file":"dist/waline.js","name":"waline","version":"2.15.8"}}}</script><script type=text/javascript src="../../../../js/main.min.js?=1795845953" defer></script><script type=text/javascript src="../../../../js/clipboard.min.js?=1795845953" defer></script><script type=text/javascript src="../../../../js/math.min.js?=1795845953" defer></script></body></html>
+</span><span class=author itemprop=copyrightHolder>Zhen-Hua Feng</span></div><div class=powered-by>由 <a href=https://gohugo.io title=0.170.1 target=_blank>Hugo</a> & <a href=https://github.com/hugo-next/hugo-theme-next title='Custom build based on v4.8.3.' target=_blank>Hugo NexT.Gemini</a> 强力驱动</div></div></footer><script class=next-config data-name=page type=application/json>{"clipboard":{"js":{"alias":"clipboard","file":"dist/clipboard.min.js","name":"clipboard.js","version":"2.0.11"}},"comments":false,"expired":false,"isHome":false,"isPage":true,"math":{"js":{"file":"es5/tex-mml-svg.js","name":"mathjax","version":"3.2.2"},"render":"mathjax"},"path":"%E4%BD%BF%E7%94%A8lua%E9%85%8D%E7%BD%AEneovim","permalink":"/2023/06/16/%E4%BD%BF%E7%94%A8lua%E9%85%8D%E7%BD%AEneovim/","title":"使用Lua配置Neovim","toc":true}</script><script type=text/javascript src=https://s4.zstatic.net/ajax/libs/animejs/3.2.2/anime.min.js crossorigin=anonymous defer></script><script type=text/javascript src=https://s4.zstatic.net/ajax/libs/viewerjs/1.11.6/viewer.min.js crossorigin=anonymous defer></script><script class=next-config data-name=main type=application/json>{"bookmark":{"color":"#9400D3","enable":false,"save":"manual"},"copybtn":true,"darkmode":false,"hostname":"/","i18n":{"ds_day":" 天前","ds_days":" 天 ","ds_hour":" 小时前","ds_hours":" 小时 ","ds_just":"刚刚","ds_min":" 分钟前","ds_mins":" 分钟","ds_month":" 个月前","ds_years":" 年 ","empty":"没有找到任何搜索结果：${query}","hits":"找到 ${hits} 个搜索结果","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","placeholder":"搜索..."},"isMultiLang":true,"lang":"zh-CN","lazyload":false,"localSearch":{"enable":true,"limit":1e3,"path":"/searchindexes.xml","preload":false,"topnperarticle":-1,"trigger":"auto","unescape":false},"motion":{"async":true,"enable":true,"transition":{"collheader":"slideInRight","postblock":"fadeIn","postbody":"fadeInDown","postheader":"fadeInDown","sidebar":"fadeInUp"}},"postmeta":{"comments":{"enable":false,"plugin":"waline"},"views":{"enable":false,"plugin":"busuanzi"}},"root":"/","scheme":"Gemini","share":{"addtoany":{"js":"https://static.addtoany.com/menu/page.js","locale":"zh-CN","num":8},"enable":false},"sidebar":{"display":"post","offset":12,"padding":18,"position":"left","width":256},"vendor":{"plugins":"zstatic","router":{"home":"https://www.zstatic.net","logo":"https://www.zstatic.net/logo.png","name":"zstatic","type":"modern","url":"https://s4.zstatic.net/ajax/libs"}},"version":"Custom build based on v4.8.3.","waline":{"cfg":{"emoji":false,"imguploader":false,"placeholder":"请文明发言哟 ヾ(≧▽≦*)o","reaction":false,"reactiontext":["点赞","踩一下","得意","不屑","尴尬","睡觉"],"reactiontitle":"你认为这篇文章怎么样？","requiredmeta":["nick","mail"],"serverurl":null,"sofa":"快来发表你的意见吧 (≧∀≦)ゞ","wordlimit":200},"css":{"alias":"@waline/client","file":"dist/waline.css","name":"waline","version":"2.15.8"},"js":{"alias":"@waline/client","file":"dist/waline.js","name":"waline","version":"2.15.8"}}}</script><script type=text/javascript src="../../../../js/main.min.js?=1796013984" defer></script><script type=text/javascript src="../../../../js/clipboard.min.js?=1796013984" defer></script><script type=text/javascript src="../../../../js/math.min.js?=1796013984" defer></script></body></html>
